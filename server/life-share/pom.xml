@@ -11,6 +11,13 @@
 
     <groupId>seek.world.server.life-share</groupId>
     <artifactId>life-share</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>life-share-write</module>
+        <module>life-share-read</module>
+        <module>life-share-feed</module>
+        <module>life-share-search</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

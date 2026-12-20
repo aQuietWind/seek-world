@@ -11,6 +11,12 @@
 
     <groupId>seek.world.server.chat</groupId>
     <artifactId>chat</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>chat-inform</module>
+        <module>chat-write</module>
+        <module>chat-read</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

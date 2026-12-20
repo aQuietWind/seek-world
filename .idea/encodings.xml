@@ -13,8 +13,20 @@
     <file url="file://$PROJECT_DIR$/gateway/gateway-impl/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/gateway/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/gateway/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/admin/admin-check/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/admin/admin-check/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/admin/admin-login/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/admin/admin-login/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/admin/admin-register/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/admin/admin-register/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/admin/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/admin/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/chat/chat-inform/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/chat/chat-inform/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/chat/chat-read/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/chat/chat-read/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/chat/chat-write/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/chat/chat-write/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/chat/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/chat/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/collect/collect-fiction/src/main/java" charset="UTF-8" />
@@ -41,10 +53,32 @@
     <file url="file://$PROJECT_DIR$/server/comment/comment-writing-second/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/comment/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/comment/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/fiction/fiction-feed/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/fiction/fiction-feed/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/fiction/fiction-read/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/fiction/fiction-read/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/fiction/fiction-search/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/fiction/fiction-search/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/fiction/fiction-write/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/fiction/fiction-write/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/fiction/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/fiction/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/follow/follow-read/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/follow/follow-read/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/follow/follow-search/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/follow/follow-search/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/follow/follow-write/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/follow/follow-write/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/follow/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/follow/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/life-share/life-share-feed/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/life-share/life-share-feed/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/life-share/life-share-read/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/life-share/life-share-read/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/life-share/life-share-search/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/life-share/life-share-search/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/life-share/life-share-write/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/life-share/life-share-write/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/life-share/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/life-share/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/like/like-fiction/src/main/java" charset="UTF-8" />
@@ -69,18 +103,32 @@
     <file url="file://$PROJECT_DIR$/server/question/question-write/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/question/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/question/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/report/report-check/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/report/report-check/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/report/report-read/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/report/report-read/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/report/report-write/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/report/report-write/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/report/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/report/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/story/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/story/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/story/story-feed/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/story/story-feed/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/story/story-read/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/story/story-read/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/story/story-search/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/story/story-search/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/story/story-write/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/story/story-write/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/suggestion/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/suggestion/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/suggestion/suggestion-read/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/suggestion/suggestion-read/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/suggestion/suggestion-write/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/suggestion/suggestion-write/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/user/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/user/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/user/user-login/src/main/java" charset="UTF-8" />
@@ -89,6 +137,8 @@
     <file url="file://$PROJECT_DIR$/server/user/user-read/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/user/user-register/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/user/user-register/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/user-search/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/user-search/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/user/user-write/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/user/user-write/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/writing/src/main/java" charset="UTF-8" />

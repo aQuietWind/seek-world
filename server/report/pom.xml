@@ -11,6 +11,12 @@
 
     <groupId>seek.world.server.report</groupId>
     <artifactId>report</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>report-write</module>
+        <module>report-read</module>
+        <module>report-check</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

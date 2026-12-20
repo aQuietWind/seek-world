@@ -11,6 +11,12 @@
 
     <groupId>seek.world.server.suggestion</groupId>
     <artifactId>suggestion</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>suggestion-read</module>
+        <module>suggestion-write</module>
+        <module>suggestion-check</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

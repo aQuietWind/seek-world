@@ -11,6 +11,12 @@
 
     <groupId>seek.world.server.admin</groupId>
     <artifactId>admin</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>admin-register</module>
+        <module>admin-login</module>
+        <module>admin-check</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

@@ -18,6 +18,7 @@
         <module>user-read</module>
         <module>user-write</module>
         <module>user-write</module>
+        <module>user-search</module>
     </modules>
 
     <properties>
