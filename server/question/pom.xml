@@ -11,6 +11,13 @@
 
     <groupId>seek.world.server.question</groupId>
     <artifactId>question</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>question-write</module>
+        <module>question-read</module>
+        <module>question-search</module>
+        <module>question-feed</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

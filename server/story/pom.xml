@@ -11,6 +11,11 @@
 
     <groupId>seek.world.server.story</groupId>
     <artifactId>story</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>story-write</module>
+        <module>story-read</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

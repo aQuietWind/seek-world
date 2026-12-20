@@ -1,47 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="Encoding">
-    <file url="file://$PROJECT_DIR$/admin/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/admin/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/chat/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/chat/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/collect/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/collect/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/comment/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/comment/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/config/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/config/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/custom-starter/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/custom-starter/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/enum/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/enum/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/feign-starter/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/feign-starter/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/fiction/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/fiction/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/follow/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/follow/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/gateway/gateway-impl/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/gateway/gateway-impl/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/gateway/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/gateway/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/life-share/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/life-share/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/like/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/like/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/question/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/question/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/report/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/report/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/admin/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/admin/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/chat/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/chat/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/collect-fiction/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/collect-fiction/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/collect-life-share/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/collect-life-share/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/collect-question/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/collect-question/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/collect-story/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/collect-story/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/collect-writing/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/collect-writing/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/collect/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/comment-fiction/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/comment-fiction/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/comment-life-share/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/comment-life-share/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/comment-story/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/comment-story/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/comment-writing-first/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/comment-writing-first/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/comment-writing-second/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/comment-writing-second/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/comment/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/fiction/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/fiction/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/follow/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/follow/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/life-share/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/life-share/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/like-fiction/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/like-fiction/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/like-life-share/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/like-life-share/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/like-question/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/like-question/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/like-story/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/like-story/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/like-writing/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/like-writing/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/like/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/question/question-feed/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/question/question-feed/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/question/question-read/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/question/question-read/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/question/question-search/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/question/question-search/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/question/question-write/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/question/question-write/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/question/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/question/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/report/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/report/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/story/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/story/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/story/story-read/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/story/story-read/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/story/story-write/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/story/story-write/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/suggestion/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/suggestion/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/user-login/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/user-login/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/user-read/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/user-read/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/user-register/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/user-register/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/user-write/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/user/user-write/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/writing/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/writing/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/writing/writing-feed/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/writing/writing-feed/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/writing/writing-read/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/writing/writing-read/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/writing/writing-search/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/writing/writing-search/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/writing/writing-write/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/writing/writing-write/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/story/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/story/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/suggestion/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/suggestion/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/user/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/user/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/writing/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/writing/src/main/resources" charset="UTF-8" />
   </component>
 </project>

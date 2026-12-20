@@ -11,6 +11,14 @@
 
     <groupId>seek.world.server.like</groupId>
     <artifactId>like</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>like-writing</module>
+        <module>like-question</module>
+        <module>like-fiction</module>
+        <module>like-life-share</module>
+        <module>like-story</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

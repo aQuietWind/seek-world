@@ -11,6 +11,14 @@
 
     <groupId>seek.world.server.user</groupId>
     <artifactId>user</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>user-register</module>
+        <module>user-login</module>
+        <module>user-read</module>
+        <module>user-write</module>
+        <module>user-write</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

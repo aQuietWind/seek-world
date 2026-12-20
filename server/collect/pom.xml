@@ -11,6 +11,14 @@
 
     <groupId>seek.world.server.collect</groupId>
     <artifactId>collect</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>collect-writing</module>
+        <module>collect-question</module>
+        <module>collect-fiction</module>
+        <module>collect-story</module>
+        <module>collect-life-share</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

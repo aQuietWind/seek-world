@@ -11,6 +11,14 @@
 
     <groupId>seek.world.server.comment</groupId>
     <artifactId>comment</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>comment-story</module>
+        <module>comment-fiction</module>
+        <module>comment-life-share</module>
+        <module>comment-writing-second</module>
+        <module>comment-writing-first</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
