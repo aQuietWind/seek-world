@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/admin/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/admin/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/chat/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/chat/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/collect/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/collect/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/comment/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/comment/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/custom-starter/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/custom-starter/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enum/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enum/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/feign-starter/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/feign-starter/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fiction/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fiction/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/follow/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/follow/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/gateway/gateway-impl/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/gateway/gateway-impl/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/gateway/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/life-share/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/life-share/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/like/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/like/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/question/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/question/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/report/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/report/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/story/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/story/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/suggestion/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/suggestion/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/user/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/user/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/writing/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/writing/src/main/resources" charset="UTF-8" />
+  </component>
+</project>
