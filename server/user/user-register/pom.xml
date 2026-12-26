@@ -11,6 +11,17 @@
 
     <artifactId>user-register</artifactId>
 
+    <dependencies>
+        <dependency>
+            <groupId>seek.starter.gather</groupId>
+            <artifactId>ali-cloud-rabbitmq-web-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>seek.starter.starter.web</groupId>
+            <artifactId>jwt-starter</artifactId>
+        </dependency>
+    </dependencies>
+
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
