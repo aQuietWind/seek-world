@@ -10,7 +10,7 @@ spring:
       discovery:
         server-addr: 127.0.0.1:8848
         namespace: seek-world-dev
-        group: USER
+        group: SERVER_USER
       config:
         server-addr: ${spring.cloud.nacos.discovery.server-addr}   #nacos地址
         password: nacos   #密码
@@ -26,13 +26,15 @@ spring:
   #声明配置引入，按顺序引入，后面的会覆盖前面的
   config:
     import:
-      - nacos:gateway-impl-config?group=GATEWAY&refreshEnabled=true
       - nacos:jwt-config?group=JWT&refreshEnabled=true
       - nacos:common-connection-config?group=COMMON&refreshEnabled=true
+      - nacos:common-sentinel-rule-config?group=COMMON&refreshEnabled=true
+      - nacos:common-could-server-config?group=COMMON&refreshEnabled=true
+      - nacos:server-user-register-config?group=SERVER_USER&refreshEnabled=true
 
 #  端口设置
 server:
-  port: 17000
+  port: 21001
 
 
 
