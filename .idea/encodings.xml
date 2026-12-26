@@ -27,12 +27,16 @@
     <file url="file://$PROJECT_DIR$/entity/entity-report/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/entity/entity-story/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/entity/entity-story/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/entity/entity-suggestion/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/entity/entity-suggestion/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/entity/entity-user/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/entity/entity-user/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/entity/entity-writing/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/entity/entity-writing/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/entity/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/entity/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/request-parma-enum/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/request-parma-enum/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enums/request-path-enum/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enums/request-path-enum/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enums/src/main/java" charset="UTF-8" />

@@ -20,6 +20,10 @@
             <groupId>seek.starter.starter.web</groupId>
             <artifactId>jwt-starter</artifactId>
         </dependency>
+        <dependency>
+            <groupId>seek.starter.starter.web</groupId>
+            <artifactId>password-desensitization-starter</artifactId>
+        </dependency>
     </dependencies>
 
     <properties>
