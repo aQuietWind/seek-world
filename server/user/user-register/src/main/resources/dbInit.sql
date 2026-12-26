@@ -1,6 +1,6 @@
 SET TIME ZONE 'Asia/Shanghai';
 
--- 异常消息记录表
+-- 用户账户安全信息记录表
 drop table if exists "t_user_credentials";
 CREATE TABLE "t_user_credentials" (
                                       user_id bigint PRIMARY KEY,

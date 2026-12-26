@@ -9,6 +9,7 @@ import seek.starter.starter.db.redis.aop.help.starter.core.CooldownMark;
 import seek.starter.starter.support.argument.check.aop.starter.core.AbleCheckPointCut;
 import seek.starter.starter.support.config.object.common.common.object.dto.Result;
 import seek.starter.starter.web.argument.check.web.starter.enums.ArgumentEnum;
+import seek.world.server.user.register.enums.CooldownDestinationEnum;
 import seek.world.server.user.register.enums.RequestPathEnum;
 import seek.world.server.user.register.service.RegisterService;
 
@@ -24,7 +25,7 @@ public class RegisterController {
     }
 
     @PostMapping(RequestPathEnum.REGISTER_REGISTER)
-    @CooldownMark
+    @CooldownMark(propertiesDestination = CooldownDestinationEnum.REGISTER_REGISTER)
     public Result<Void> register(
             @RequestParam(value= ArgumentEnum.CheckEnum.Phone) String phoneNumber
             ,@RequestParam(value = ArgumentEnum.CheckEnum.Opt) String opt
@@ -35,7 +36,6 @@ public class RegisterController {
 
     @PostMapping(RequestPathEnum.REGISTER_OPT)
     public Result<String> opt(@RequestParam(value= ArgumentEnum.CheckEnum.Phone) String phoneNumber) {
-        registerService.opt(phoneNumber);
-        return Result.success();
+        return Result.success(registerService.opt(phoneNumber));
     }
 }

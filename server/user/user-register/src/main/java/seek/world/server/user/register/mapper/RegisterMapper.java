@@ -5,5 +5,5 @@ import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
 public interface RegisterMapper {
-    boolean register(String phoneNumber,String passwordHash);
+    boolean register(long userId,String phoneNumber,String passwordHash);
 }
