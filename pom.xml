@@ -19,6 +19,7 @@
         <module>server</module>
         <module>parmas-check</module>
         <module>rabbitmq-error-system</module>
+        <module>entity</module>
     </modules>
 
     <properties>

@@ -11,6 +11,10 @@
 
     <groupId>seek.world.enum</groupId>
     <artifactId>enums</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>request-path-enum</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
