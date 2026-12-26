@@ -1,10 +1,7 @@
 package seek.world.server.user.register.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import seek.starter.starter.db.redis.aop.help.starter.core.CooldownMark;
 import seek.starter.starter.support.argument.check.aop.starter.core.AbleCheckPointCut;
 import seek.starter.starter.support.config.object.common.common.object.dto.Result;
@@ -34,7 +31,7 @@ public class RegisterController {
         return Result.success();
     }
 
-    @PostMapping(RequestPathEnum.REGISTER_OPT)
+    @GetMapping(RequestPathEnum.REGISTER_OPT)
     public Result<String> opt(@RequestParam(value= ArgumentEnum.CheckEnum.Phone) String phoneNumber) {
         return Result.success(registerService.opt(phoneNumber));
     }
