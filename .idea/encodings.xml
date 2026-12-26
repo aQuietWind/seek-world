@@ -13,6 +13,36 @@
     <file url="file://$PROJECT_DIR$/gateway/gateway-impl/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/gateway/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/gateway/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-admin/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-admin/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-chat/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-chat/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-collect/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-collect/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-comment/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-comment/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-fiction/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-fiction/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-follow/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-follow/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-life-share/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-life-share/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-like/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-like/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-question/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-question/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-report/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-report/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-story/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-story/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-suggestion/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-suggestion/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-user/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-user/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-writing/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/params-check-writing/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/parmas-check/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/admin/admin-check/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/admin/admin-check/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/admin/admin-login/src/main/java" charset="UTF-8" />
@@ -125,6 +155,8 @@
     <file url="file://$PROJECT_DIR$/server/story/story-write/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/suggestion/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/suggestion/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/suggestion/suggestion-check/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/server/suggestion/suggestion-check/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/suggestion/suggestion-read/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/suggestion/suggestion-read/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/suggestion/suggestion-write/src/main/java" charset="UTF-8" />
