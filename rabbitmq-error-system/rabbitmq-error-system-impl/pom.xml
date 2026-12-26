@@ -11,6 +11,17 @@
 
     <artifactId>rabbitmq-error-system-impl</artifactId>
 
+    <dependencies>
+        <dependency>
+            <groupId>seek.starter.starter.mq</groupId>
+            <artifactId>rabbitmq-error-system-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>seek.starter.starter.cloud</groupId>
+            <artifactId>nacos-starter</artifactId>
+        </dependency>
+    </dependencies>
+
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>

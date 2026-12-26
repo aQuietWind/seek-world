@@ -43,6 +43,8 @@
     <file url="file://$PROJECT_DIR$/parmas-check/params-check-writing/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/parmas-check/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/parmas-check/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/rabbitmq-error-system/rabbitmq-error-system-impl/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/rabbitmq-error-system/rabbitmq-error-system-impl/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/rabbitmq-error-system/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/rabbitmq-error-system/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/server/admin/admin-check/src/main/java" charset="UTF-8" />
