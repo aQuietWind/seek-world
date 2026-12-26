@@ -26,7 +26,6 @@ spring:
   #声明配置引入，按顺序引入，后面的会覆盖前面的
   config:
     import:
-      - nacos:gateway-api-config?group=GATEWAY&refreshEnabled=true
       - nacos:gateway-impl-config?group=GATEWAY&refreshEnabled=true
       - nacos:jwt-config?group=JWT&refreshEnabled=true
       - nacos:common-connection-config?group=COMMON&refreshEnabled=true
