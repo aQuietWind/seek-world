@@ -17,7 +17,6 @@
         <module>user-login</module>
         <module>user-read</module>
         <module>user-write</module>
-        <module>user-write</module>
         <module>user-search</module>
     </modules>
 
