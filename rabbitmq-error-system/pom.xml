@@ -9,6 +9,7 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
+    <groupId>seek.world.rabbitmq-error-system</groupId>
     <artifactId>rabbitmq-error-system</artifactId>
     <packaging>pom</packaging>
     <modules>
