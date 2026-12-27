@@ -1,6 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-admin/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-admin/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-chat/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-chat/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-collect/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-collect/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-comment/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-comment/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-fiction/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-fiction/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-follow/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-follow/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-life-share/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-life-share/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-like/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-like/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-question/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-question/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-report/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-report/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-story/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-story/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-suggestion/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-suggestion/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-user/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-user/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-writing/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/config-mq-writing/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/config/config-mq/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/config/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/config/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/custom-starter/src/main/java" charset="UTF-8" />
@@ -35,10 +65,14 @@
     <file url="file://$PROJECT_DIR$/entity/entity-writing/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/entity/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/entity/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/enums/request-parma-enum/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/enums/request-parma-enum/src/main/resources" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/enums/request-path-enum/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/enums/request-path-enum/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/enums-mapper-param/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/enums-mapper-param/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/enums-module-param/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/enums-module-param/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/enums-request-parma/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/enums-request-parma/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/enums-request-path/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/enums-request-path/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enums/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enums/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/feign-starter/src/main/java" charset="UTF-8" />

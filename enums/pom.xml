@@ -9,12 +9,14 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <groupId>seek.world.enum</groupId>
+    <groupId>seek.world.enums</groupId>
     <artifactId>enums</artifactId>
     <packaging>pom</packaging>
     <modules>
-        <module>request-path-enum</module>
-        <module>request-parma-enum</module>
+        <module>enums-request-path</module>
+        <module>enums-request-parma</module>
+        <module>enums-mapper-param</module>
+        <module>enums-module-param</module>
     </modules>
 
     <properties>

@@ -25,14 +25,14 @@ public class RegisterController {
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.REGISTER_REGISTER)
     public Result<Void> register(
             @RequestParam(value= ArgumentEnum.CheckEnum.Phone) String phoneNumber
-            ,@RequestParam(value = ArgumentEnum.CheckEnum.Opt) String opt
+            ,@RequestParam(value = ArgumentEnum.CheckEnum.Otp) String otp
             ,@RequestParam(value = ArgumentEnum.CheckEnum.Password) String password) {
-        registerService.register(phoneNumber, opt, password);
+        registerService.register(phoneNumber, otp, password);
         return Result.success();
     }
 
-    @GetMapping(RequestPathEnum.REGISTER_OPT)
-    public Result<String> opt(@RequestParam(value= ArgumentEnum.CheckEnum.Phone) String phoneNumber) {
-        return Result.success(registerService.opt(phoneNumber));
+    @GetMapping(RequestPathEnum.REGISTER_OTP)
+    public Result<String> otp(@RequestParam(value= ArgumentEnum.CheckEnum.Phone) String phoneNumber) {
+        return Result.success(registerService.otp(phoneNumber));
     }
 }

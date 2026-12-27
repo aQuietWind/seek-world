@@ -19,6 +19,19 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <dependencies>
+        <dependency>
+            <groupId>seek.world.enums</groupId>
+            <artifactId>enums-module-param</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>seek.world.enums</groupId>
+            <artifactId>enums-mapper-param</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
+
     <modules>
         <module>user</module>
         <module>writing</module>

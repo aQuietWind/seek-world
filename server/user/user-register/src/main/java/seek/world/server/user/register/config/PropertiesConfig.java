@@ -20,7 +20,7 @@ public class PropertiesConfig {
     @NoArgsConstructor
     @Data
     public static class RedisKey {
-        private RedisKeyData registerOpt;
+        private RedisKeyData registerOtp;
         private RedisKeyData userId;
     }
 }

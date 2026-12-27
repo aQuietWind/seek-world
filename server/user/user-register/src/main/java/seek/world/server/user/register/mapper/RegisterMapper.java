@@ -3,11 +3,11 @@ package seek.world.server.user.register.mapper;
 
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
-import seek.world.server.user.register.enums.MapperParamEnum;
+import seek.world.enums.enums.mapper.param.MapperParamEnums;
 
 @Mapper
 public interface RegisterMapper {
-    boolean register(@Param(MapperParamEnum.USER_ID)long userId
-            ,@Param(MapperParamEnum.PHONE_NUMBER) String phoneNumber
-            ,@Param(MapperParamEnum.PASSWORD_HASH) String passwordHash);
+    boolean register(@Param(MapperParamEnums.USER_ID)long userId
+            ,@Param(MapperParamEnums.PHONE_NUMBER) String phoneNumber
+            ,@Param(MapperParamEnums.PASSWORD_HASH) String passwordHash);
 }
