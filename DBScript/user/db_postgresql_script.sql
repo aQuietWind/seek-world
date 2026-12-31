@@ -32,11 +32,11 @@ create index "idx_create_time" on "t_user" (create_time);
 CREATE OR REPLACE FUNCTION fn_auto_insert_user() RETURNS TRIGGER AS $$ BEGIN
 insert into t_user (user_id, username) VALUES (NEW.user_id,concat('用户',NEW.user_id));
 RETURN NEW; END; $$ LANGUAGE plpgsql;
-CREATE TRIGGER trg_t_user_insert AFTER INSERT ON t_user_credentials FOR EACH ROW EXECUTE FUNCTION fn_auto_insert_user();
+CREATE OR REPLACE  TRIGGER trg_t_user_insert AFTER INSERT ON t_user_credentials FOR EACH ROW EXECUTE FUNCTION fn_auto_insert_user();
 
 
 -- 自动同步删除用户账号
 CREATE OR REPLACE FUNCTION fn_auto_delete_user_credentials() RETURNS TRIGGER AS $$ BEGIN
 update t_user_credentials set phone_number=concat(user_id,':',phone_number),is_delete=true where user_id=NEW.user_id;
 RETURN NEW; END;$$ LANGUAGE plpgsql;
-CREATE TRIGGER trg_t_user_credentials_delete AFTER UPDATE OF is_delete ON t_user FOR EACH ROW EXECUTE FUNCTION fn_auto_delete_user_credentials();
+CREATE OR REPLACE  TRIGGER trg_t_user_credentials_delete AFTER UPDATE OF is_delete ON t_user FOR EACH ROW EXECUTE FUNCTION fn_auto_delete_user_credentials();
