@@ -40,3 +40,40 @@ CREATE TABLE "t_user_fiction_count" (
                                         fiction_count int NOT NULL DEFAULT 0
 );
 
+
+-- 自动增加小说计数
+CREATE OR REPLACE FUNCTION fn_auto_increase_fiction_count() RETURNS TRIGGER AS $$ BEGIN
+    insert into t_user_fiction_count (user_id,fiction_count) VALUES (NEW.user_id,1) ON CONFLICT (user_id) DO
+UPDATE SET fiction_count = t_user_fiction_count.fiction_count + 1;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_fiction_count_increase AFTER INSERT ON t_fiction FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_fiction_count();
+
+-- 自动减少小说计数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_fiction_count() RETURNS TRIGGER AS $$ BEGIN
+    IF NEW.is_delete=true then
+UPDATE t_user_fiction_count SET fiction_count = fiction_count - 1 where user_id=NEW.user_id;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_fiction_count_decrease AFTER UPDATE OF is_delete ON t_fiction FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_fiction_count();
+
+-- 自动增加小说章节和字数计数
+CREATE OR REPLACE FUNCTION fn_auto_increase_fiction_chapter_count() RETURNS TRIGGER AS $$ BEGIN
+UPDATE t_fiction SET chapter_count=chapter_count+1,word_count=word_count+NEW.word_count where fiction_id=NEW.fiction_id;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_fiction_chapter_count_increase AFTER INSERT ON t_fiction_chapter FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_fiction_chapter_count();
+
+-- 自动减少小说章节和字数计数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_fiction_chapter_count() RETURNS TRIGGER AS $$ BEGIN
+    IF NEW.is_delete=true then
+UPDATE t_fiction SET chapter_count=chapter_count-1,word_count=word_count-NEW.word_count where fiction_id=NEW.fiction_id;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_fiction_chapter_count_decrease AFTER UPDATE OF is_delete ON t_fiction_chapter FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_fiction_chapter_count();
+
+-- 自动删除小说章节
+CREATE OR REPLACE FUNCTION fn_auto_delete_fiction_chapter() RETURNS TRIGGER AS $$ BEGIN
+    IF NEW.is_delete=true then
+UPDATE t_fiction_chapter SET is_delete=true where fiction_id=NEW.fiction_id;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_fiction_chapter_count_delete AFTER UPDATE OF is_delete ON t_fiction FOR EACH ROW EXECUTE FUNCTION fn_auto_delete_fiction_chapter();
