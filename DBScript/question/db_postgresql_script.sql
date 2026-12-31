@@ -33,7 +33,7 @@ CREATE OR REPLACE TRIGGER trg_t_question_count_increase AFTER INSERT ON t_questi
 
 -- 自动减少提问计数
 CREATE OR REPLACE FUNCTION fn_auto_decrease_question_count() RETURNS TRIGGER AS $$ BEGIN
-    IF NEW.is_delete=true then
+    IF OLD.is_delete=false AND NEW.is_delete=true then
 UPDATE t_user_question_count SET question_count = t_user_question_count.question_count - 1 where user_id=NEW.user_id;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;

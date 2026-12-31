@@ -44,7 +44,7 @@ CREATE OR REPLACE TRIGGER trg_t_writing_count_increase AFTER INSERT ON t_writing
 
 -- 自动减少文章计数
 CREATE OR REPLACE FUNCTION fn_auto_decrease_writing_count() RETURNS TRIGGER AS $$ BEGIN
-    IF NEW.is_delete=true then
+    IF OLD.is_delete=false AND NEW.is_delete=true then
 UPDATE t_question_writing_count SET writing_count = writing_count - 1 where question_id=NEW.question_id;
 UPDATE t_user_writing_count SET writing_count = writing_count - 1 where user_id=NEW.user_id;
 END IF ;
