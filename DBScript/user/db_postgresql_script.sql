@@ -1,3 +1,5 @@
+-- 数据库为 seek_world_server_user
+
 -- 用户账户表
 drop table if exists "t_user_credentials";
 CREATE TABLE "t_user_credentials" (
