@@ -165,13 +165,13 @@ CREATE TABLE t_share_comment_count (
 );
 
 
+
 -- 自动增加文章一级评论计数
 CREATE OR REPLACE FUNCTION fn_auto_increase_comment_writing_first_count() RETURNS TRIGGER AS $$ BEGIN
     insert into t_comment_writing_first_count (writing_id,comment_count) VALUES (NEW.writing_id,1) ON CONFLICT (writing_id) DO
 UPDATE SET comment_count = comment_count + 1;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_comment_writing_first_count_increase AFTER INSERT ON t_comment_writing_first FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_comment_writing_first_count();
-
 -- 自动减少文章一级评论计数
 CREATE OR REPLACE FUNCTION fn_auto_decrease_comment_writing_first_count() RETURNS TRIGGER AS $$ BEGIN
     IF OLD.is_delete=false AND NEW.is_delete=true then
@@ -181,13 +181,13 @@ RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_comment_writing_first_count_decrease AFTER UPDATE OF is_delete ON t_comment_writing_first FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_comment_writing_first_count();
 
 
+
 -- 自动增加文章一级评论的二级评论计数
 CREATE OR REPLACE FUNCTION fn_auto_increase_comment_writing_second_count() RETURNS TRIGGER AS $$ BEGIN
     insert into t_comment_writing_second_count (first_comment_id,comment_count) VALUES (NEW.first_comment_id,1) ON CONFLICT (first_comment_id) DO
 UPDATE SET comment_count = comment_count + 1;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_comment_writing_second_count_increase AFTER INSERT ON t_comment_writing_second FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_comment_writing_second_count();
-
 -- 自动减少文章一级评论的二级评论计数
 CREATE OR REPLACE FUNCTION fn_auto_decrease_comment_writing_second_count() RETURNS TRIGGER AS $$ BEGIN
     IF OLD.is_delete=false AND NEW.is_delete=true then
@@ -195,4 +195,68 @@ UPDATE t_comment_writing_second_count SET comment_count= comment_count - 1 where
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_comment_writing_second_count_decrease AFTER UPDATE OF is_delete ON t_comment_writing_second FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_comment_writing_second_count();
+
+
+
+-- 自动增加小说评论计数
+CREATE OR REPLACE FUNCTION fn_auto_increase_comment_fiction_count() RETURNS TRIGGER AS $$ BEGIN
+    insert into t_comment_fiction_count (fiction_id,comment_count) VALUES (NEW.fiction_id,1) ON CONFLICT (fiction_id) DO
+UPDATE SET comment_count = comment_count + 1;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_comment_fiction_count_increase AFTER INSERT ON t_comment_fiction FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_comment_fiction_count();
+-- 自动减少小说评论计数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_comment_fiction_count() RETURNS TRIGGER AS $$ BEGIN
+    IF OLD.is_delete=false AND NEW.is_delete=true then
+UPDATE t_comment_fiction_count SET comment_count= comment_count - 1 where fiction_id=NEW.fiction_id;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_comment_fiction_count_decrease AFTER UPDATE OF is_delete ON t_comment_fiction FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_comment_fiction_count();
+
+
+
+-- 自动增加小说章节评论计数
+CREATE OR REPLACE FUNCTION fn_auto_increase_comment_fiction_chapter_count() RETURNS TRIGGER AS $$ BEGIN
+    insert into t_comment_fiction_chapter_count (fiction_chapter_id,comment_count) VALUES (NEW.fiction_chapter_id,1) ON CONFLICT (fiction_chapter_id) DO
+UPDATE SET comment_count = comment_count + 1;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_comment_fiction_chapter_count_increase AFTER INSERT ON t_comment_fiction_chapter FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_comment_fiction_chapter_count();
+-- 自动减少小说章节评论计数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_comment_fiction_chapter_count() RETURNS TRIGGER AS $$ BEGIN
+    IF OLD.is_delete=false AND NEW.is_delete=true then
+UPDATE t_comment_fiction_count SET comment_count= comment_count - 1 where fiction_id=NEW.fiction_id;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_comment_fiction_chapter_count_decrease AFTER UPDATE OF is_delete ON t_comment_fiction_chapter FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_comment_fiction_chapter_count();
+
+
+
+-- 自动增加故事系列评论计数
+CREATE OR REPLACE FUNCTION fn_auto_increase_comment_story_series_count() RETURNS TRIGGER AS $$ BEGIN
+    insert into t_comment_story_series_count (series_id,comment_count) VALUES (NEW.story_series_id,1) ON CONFLICT (series_id) DO
+UPDATE SET comment_count = comment_count + 1;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_comment_story_series_count_increase AFTER INSERT ON t_comment_story_series FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_comment_story_series_count();
+-- 自动减少故事系列评论计数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_comment_story_series_count() RETURNS TRIGGER AS $$ BEGIN
+    IF OLD.is_delete=false AND NEW.is_delete=true then
+UPDATE t_comment_story_series_count SET comment_count= comment_count - 1 where series_id=NEW.story_series_id;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_comment_story_series_count_decrease AFTER UPDATE OF is_delete ON t_comment_story_series FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_comment_story_series_count();
+
+
+
+-- 自动增加故事评论计数
+CREATE OR REPLACE FUNCTION fn_auto_increase_comment_story_count() RETURNS TRIGGER AS $$ BEGIN
+    insert into t_comment_story_count (story_id,comment_count) VALUES (NEW.story_id,1) ON CONFLICT (story_id) DO
+UPDATE SET comment_count = comment_count + 1;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_comment_story_count_increase AFTER INSERT ON t_comment_story FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_comment_story_count();
+-- 自动减少故事评论计数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_comment_story_count() RETURNS TRIGGER AS $$ BEGIN
+    IF OLD.is_delete=false AND NEW.is_delete=true then
+UPDATE t_comment_story_count SET comment_count= comment_count - 1 where story_id=NEW.story_id;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_comment_story_count_decrease AFTER UPDATE OF is_delete ON t_comment_story FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_comment_story_count();
 
