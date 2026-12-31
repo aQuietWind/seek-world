@@ -4,12 +4,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>seek.world.server.life-share</groupId>
-        <artifactId>life-share</artifactId>
+        <groupId>seek.world.server.like</groupId>
+        <artifactId>like</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>life-share-write</artifactId>
+    <artifactId>like-share</artifactId>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

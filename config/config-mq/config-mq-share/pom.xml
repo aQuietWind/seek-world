@@ -9,7 +9,7 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>config-mq-life-share</artifactId>
+    <artifactId>config-mq-share</artifactId>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

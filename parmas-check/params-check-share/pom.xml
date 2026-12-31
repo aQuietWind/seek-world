@@ -9,7 +9,7 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>params-check-life-share</artifactId>
+    <artifactId>params-check-share</artifactId>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

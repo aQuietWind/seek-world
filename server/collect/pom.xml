@@ -17,7 +17,7 @@
         <module>collect-question</module>
         <module>collect-fiction</module>
         <module>collect-story</module>
-        <module>collect-life-share</module>
+        <module>collect-share</module>
     </modules>
 
     <properties>

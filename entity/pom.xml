@@ -21,7 +21,7 @@
         <module>entity-comment</module>
         <module>entity-fiction</module>
         <module>entity-follow</module>
-        <module>entity-life-share</module>
+        <module>entity-share</module>
         <module>entity-like</module>
         <module>entity-question</module>
         <module>entity-report</module>

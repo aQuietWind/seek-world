@@ -32,13 +32,13 @@ public class RegisterServiceImpl implements RegisterService {
     //获取注册验证码
     @Override
     public String otp(String phoneNumber) {
-        return otpTemplate.generateOPTAndRecordWithDefault(propertiesConfig.getRedisKey().getRegisterOtp(),phoneNumber);
+        return otpTemplate.generateOtpAndRecordWithDefault(propertiesConfig.getRedisKey().getRegisterOtp(),phoneNumber);
     }
 
     //注册
     @Override
     public void register(String phoneNumber, String otp, String password) {
-        otpTemplate.checkOPT(propertiesConfig.getRedisKey().getRegisterOtp(),phoneNumber,otp);
+        otpTemplate.checkOtp(propertiesConfig.getRedisKey().getRegisterOtp(),phoneNumber,otp);
         //密码的hash盐
         String passwordHash = passwordEncoder.encode(password);
         //注册

@@ -20,7 +20,7 @@
         <module>config-mq-comment</module>
         <module>config-mq-fiction</module>
         <module>config-mq-follow</module>
-        <module>config-mq-life-share</module>
+        <module>config-mq-share</module>
         <module>config-mq-like</module>
         <module>config-mq-question</module>
         <module>config-mq-report</module>

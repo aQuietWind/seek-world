@@ -18,7 +18,7 @@
         <module>params-check-question</module>
         <module>params-check-story</module>
         <module>params-check-fiction</module>
-        <module>params-check-life-share</module>
+        <module>params-check-share</module>
         <module>params-check-suggestion</module>
         <module>params-check-admin</module>
         <module>params-check-chat</module>
