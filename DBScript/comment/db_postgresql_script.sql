@@ -50,7 +50,7 @@ create index "idx_fiction_user_id" on "t_comment_fiction" (user_id);
 create index "idx_fiction_create_time" on "t_comment_fiction" (create_time);
 
 -- 小说章节评论表
-drop table if exists "t_comment_ficiton_chapter";
+drop table if exists "t_comment_fiction_chapter";
 CREATE TABLE "t_comment_fiction_chapter" (
                                              comment_id bigint PRIMARY KEY,
                                              chapter_id bigint NOT NULL,
@@ -116,54 +116,53 @@ create index "idx_share_create_time" on "t_comment_share" (create_time);
 
 
 -- 文章的一级评论计数表
-drop table if exists t_writing_first_comment_count;
-CREATE TABLE t_writing_first_comment_count (
+drop table if exists t_comment_writing_first_count;
+CREATE TABLE t_comment_writing_first_count (
                                                writing_id bigint PRIMARY KEY,
                                                comment_count int NOT NULL DEFAULT 0
 );
 
 -- 文章一级评论的二级评论计数表
-drop table if exists t_writing_second_comment_count;
-CREATE TABLE t_writing_second_comment_count (
+drop table if exists t_comment_writing_second_count;
+CREATE TABLE t_comment_writing_second_count (
                                                 first_comment_id bigint PRIMARY KEY,
                                                 comment_count int NOT NULL DEFAULT 0
 );
 
 -- 小说的评论计数表
-drop table if exists t_fiction_comment_count;
-CREATE TABLE t_fiction_comment_count (
+drop table if exists t_comment_fiction_count;
+CREATE TABLE t_comment_fiction_count (
                                          fiction_id bigint PRIMARY KEY,
                                          comment_count int NOT NULL DEFAULT 0
 );
 
 -- 小说章节的评论计数表
-drop table if exists t_fiction_chapter_comment_count;
-CREATE TABLE t_fiction_chapter_comment_count (
+drop table if exists t_comment_fiction_chapter_count;
+CREATE TABLE t_comment_fiction_chapter_count (
                                                  fiction_chapter_id bigint PRIMARY KEY,
                                                  comment_count int NOT NULL DEFAULT 0
 );
 
 -- 故事系列的评论计数表
-drop table if exists t_story_series_comment_count;
-CREATE TABLE t_story_series_comment_count (
+drop table if exists t_comment_story_series_count;
+CREATE TABLE t_comment_story_series_count (
                                               series_id bigint PRIMARY KEY,
                                               comment_count int NOT NULL DEFAULT 0
 );
 
 -- 故事的评论计数表
-drop table if exists t_story_comment_count;
-CREATE TABLE t_story_comment_count (
+drop table if exists t_comment_story_count;
+CREATE TABLE t_comment_story_count (
                                        story_id bigint PRIMARY KEY,
                                        comment_count int NOT NULL DEFAULT 0
 );
 
 -- 分享的评论计数表
-drop table if exists t_share_comment_count;
-CREATE TABLE t_share_comment_count (
+drop table if exists t_comment_share_count;
+CREATE TABLE t_comment_share_count (
                                        share_id bigint PRIMARY KEY,
                                        comment_count int NOT NULL DEFAULT 0
 );
-
 
 
 -- 自动增加文章一级评论计数
@@ -259,4 +258,22 @@ UPDATE t_comment_story_count SET comment_count= comment_count - 1 where story_id
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_comment_story_count_decrease AFTER UPDATE OF is_delete ON t_comment_story FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_comment_story_count();
+
+
+
+-- 自动增加分享评论计数
+CREATE OR REPLACE FUNCTION fn_auto_increase_comment_share_count() RETURNS TRIGGER AS $$ BEGIN
+    insert into t_comment_share_count (share_id,comment_count) VALUES (NEW.share_id,1) ON CONFLICT (share_id) DO
+UPDATE SET comment_count = comment_count + 1;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_comment_share_count_increase AFTER INSERT ON t_comment_share FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_comment_share_count();
+-- 自动减少分享评论计数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_comment_share_count() RETURNS TRIGGER AS $$ BEGIN
+    IF OLD.is_delete=false AND NEW.is_delete=true then
+UPDATE t_comment_share_count SET comment_count= comment_count - 1 where share_id=NEW.share_id;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_comment_share_count_decrease AFTER UPDATE OF is_delete ON t_comment_share FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_comment_share_count();
+
+
 
