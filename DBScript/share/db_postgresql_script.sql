@@ -25,3 +25,18 @@ CREATE TABLE t_user_share_count (
                                     share_count int NOT NULL DEFAULT 0
 );
 
+
+-- 自动增加分享计数
+CREATE OR REPLACE FUNCTION fn_auto_increase_share_count() RETURNS TRIGGER AS $$ BEGIN
+    insert into t_user_story_count (user_id,story_count) VALUES (NEW.user_id,1) ON CONFLICT (user_id) DO
+UPDATE SET story_count = t_user_story_count.story_count + 1;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_share_count_increase AFTER INSERT ON t_share FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_share_count();
+
+-- 自动减少分享计数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_share_count() RETURNS TRIGGER AS $$ BEGIN
+    IF OLD.is_delete=false AND NEW.is_delete=true then
+UPDATE t_user_story_count SET story_count= t_user_story_count.story_count - 1 where user_id=NEW.user_id;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_share_count_decrease AFTER UPDATE OF is_delete ON t_share FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_share_count();
