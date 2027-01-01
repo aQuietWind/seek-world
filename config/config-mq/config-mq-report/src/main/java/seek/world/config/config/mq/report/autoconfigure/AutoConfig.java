@@ -7,8 +7,8 @@ import org.springframework.boot.context.properties.bind.Binder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.env.Environment;
 import seek.starter.starter.mq.rabbitmq.starter.util.BindingRegisterBeanUtil;
-import seek.world.config.config.mq.user.configuration.MQPropertiesConfig;
-import seek.world.config.config.mq.user.enums.PackageEnum;
+import seek.world.config.config.mq.report.configuration.MQPropertiesConfig;
+import seek.world.config.config.mq.report.enums.PackageEnum;
 import seek.world.enums.enums.module.param.MQConfigEnums;
 import seek.world.enums.enums.module.param.ModuleEnums;
 import seek.world.enums.enums.module.param.ServerEnums;
@@ -26,7 +26,7 @@ public class AutoConfig {
             // Binder 直接绑定，复用 MQPropertiesConfig,不需要依赖它提前成为 Bean
             Binder binder = Binder.get(environment);
             MQPropertiesConfig prop = binder.bind(
-                    ServerEnums.MQ_BINDING_CONFIG_BASIC_DESTINATION_PREFIX + ServerEnums.USER,
+                    ServerEnums.MQ_BINDING_CONFIG_BASIC_DESTINATION_PREFIX + ServerEnums.REPORT,
                     MQPropertiesConfig.class
             ).get();
 
