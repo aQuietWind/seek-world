@@ -4,10 +4,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import seek.starter.starter.db.redis.starter.core.OtpTemplate;
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
 import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
-import seek.starter.starter.support.config.object.web.context.RequestContextStore;
 import seek.starter.starter.web.jwt.starter.core.TokenTemplate;
 import seek.world.enums.enums.module.param.RoleEnums;
 import seek.world.server.user.login.caffeine.PasswordCaffeine;
@@ -38,9 +38,12 @@ public class LoginServiceImpl implements LoginService {
 
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void loginByPhone(String phone, String otp, HttpServletResponse response) {
         otpTemplate.checkOtp(redisKey.getLoginOtp(),phone,otp);
-        tokenTemplate.getAndRecordToken(loginMapper.loginByPhone(phone),response,RoleEnums.USER);
+        Long userId=loginMapper.loginByPhone(phone);
+        if(userId==null)throw new BizException(ErrorCodeEnum.PARAM_ERROR);
+        tokenTemplate.getAndRecordToken(userId,response,RoleEnums.USER);
     }
 
     @Override
@@ -49,8 +52,11 @@ public class LoginServiceImpl implements LoginService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void loginByPassword(String phone, String password, HttpServletResponse response) {
-        if (!passwordEncoder.matches(password,passwordCaffeine.getAndAutoLoadOnlyRedis(phone,loginMapper::loginGetPassword))){
+        String hash=passwordCaffeine.getAndAutoLoadOnlyRedis(phone,loginMapper::getPassword);
+        if(hash==null)throw new BizException(ErrorCodeEnum.PARAM_ERROR);
+        if (!passwordEncoder.matches(password,hash)){
             throw new BizException(ErrorCodeEnum.PARAM_ERROR,"手机号或者密码错误");
         }
         tokenTemplate.getAndRecordToken(loginMapper.loginByPhone(phone),response,RoleEnums.USER);
