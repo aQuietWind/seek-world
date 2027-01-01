@@ -1,5 +1,6 @@
 -- 数据库为 seek_world_server_admin
 
+
 -- 管理员申请表
 drop table if exists "t_admin_apply";
 CREATE TABLE "t_admin_apply" (
@@ -25,6 +26,7 @@ CREATE TABLE "t_admin" (
                            resign_time timestamptz,
                            is_resign boolean NOT NULL DEFAULT false
 );
+create index "idx_admin_phone_number" on "t_admin" (phone_number);
 
 -- 自动新增管理员
 CREATE OR REPLACE FUNCTION fn_auto_insert_admin() RETURNS TRIGGER AS $$ BEGIN
