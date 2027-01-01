@@ -69,6 +69,8 @@
     <file url="file://$PROJECT_DIR$/enums/enums-mapper-param/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enums/enums-module-param/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enums/enums-module-param/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/enums-request-param/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/enums/enums-request-param/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enums/enums-request-parma/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enums/enums-request-parma/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/enums/enums-request-path/src/main/java" charset="UTF-8" />

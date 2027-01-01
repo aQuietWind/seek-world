@@ -46,7 +46,7 @@ public class LoginController {
 
 
     @GetMapping(RequestPathEnum.LOGIN_PASSWORD)
-    @CooldownMark(propertiesDestination = CooldownDestinationEnum.LOGIN_PHONE)
+    @CooldownMark(propertiesDestination = CooldownDestinationEnum.LOGIN_PASSWORD)
     public Result<Void> loginByPassword(
             @RequestParam(ArgumentEnum.CheckEnum.Phone) String phone
             , @RequestParam(ArgumentEnum.CheckEnum.Password) String password, HttpServletResponse response) {
@@ -55,7 +55,7 @@ public class LoginController {
     }
 
     @GetMapping(RequestPathEnum.LOGIN_REFRESH)
-    @CooldownMark(propertiesDestination = CooldownDestinationEnum.LOGIN_PHONE)
+    @CooldownMark(propertiesDestination = CooldownDestinationEnum.LOGIN_REFRESH)
     public Result<Void> refresh(HttpServletResponse response) {
         RequestContext context = RequestContextStore.get();
         context.checkRole(RoleEnums.USER);
