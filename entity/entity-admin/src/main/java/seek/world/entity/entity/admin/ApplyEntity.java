@@ -4,16 +4,18 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.OffsetDateTime;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 public class ApplyEntity {
-    apply_id
-            applicant_name
-    applicant_phone_number
-            applicant_id_card
-    applicant_image_url
-            create_time
-    is_reply
-            is_agree
+    private Long applyId;
+    private String applicantName;
+    private String applicantPhoneNumber;
+    private String applicantIdCard;
+    private String applicantImageUrl;
+    private OffsetDateTime createTime;
+    private Boolean replied;
+    private Boolean agreed;
 }

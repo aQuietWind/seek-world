@@ -4,16 +4,18 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.OffsetDateTime;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 public class AdminEntity {
-    admin_id
-            admin_name
-    phone_number
-            id_card
-    image_url
-            create_time
-    resign_time
-            is_resign
+    private Long adminId;
+    private String adminName;
+    private String phoneNumber;
+    private String idCard;
+    private String imageUrl;
+    private OffsetDateTime createTime;
+    private OffsetDateTime resignTime;
+    private Boolean resigned;
 }
