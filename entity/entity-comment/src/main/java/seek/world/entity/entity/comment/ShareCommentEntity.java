@@ -11,7 +11,7 @@ import java.time.OffsetDateTime;
 @Data
 public class ShareCommentEntity {
     private Long commentId;
-    private Long writingId;
+    private Long shareId;
     private Long userId;
     private String commentText;
     private String imageUrl;
