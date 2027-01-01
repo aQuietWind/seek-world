@@ -1,6 +1,7 @@
 -- 数据库为 seek_world_server_story
 
 BEGIN;
+
 -- 故事系列信息表
 drop table if exists "t_series";
 CREATE TABLE "t_series" (
@@ -84,4 +85,19 @@ END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_story_series_count_delete AFTER UPDATE OF is_delete ON t_series FOR EACH ROW EXECUTE FUNCTION fn_auto_delete_story_series();
 
+-- 自动增加故事系列故事数
+CREATE OR REPLACE FUNCTION fn_auto_increase_story_series_story_count() RETURNS TRIGGER AS $$ BEGIN
+    IF ((OLD is null OR OLD.series_id IS NULL) AND NEW.series_id IS NOT NULL ) or OLD.series_id != NEW.series_id then
+UPDATE t_series SET story_count=story_count+1 where series_id=NEW.series_id;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_story_series_story_count_increase AFTER INSERT OR UPDATE OF series_id ON t_story FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_story_series_story_count();
+
+-- 自动减少故事系列故事数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_story_series_story_count() RETURNS TRIGGER AS $$ BEGIN
+    IF OLD.series_id IS NOT NULL AND( (OLD.is_delete=false ANd NEW.is_delete=true) OR NEW.series_id IS NULL OR OLD.series_id != NEW.series_id )then
+UPDATE t_series SET story_count=story_count-1 where series_id=OLD.series_id;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_story_series_story_count_decrease AFTER UPDATE OF series_id,is_delete ON t_story FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_story_series_story_count();
 COMMIT;
