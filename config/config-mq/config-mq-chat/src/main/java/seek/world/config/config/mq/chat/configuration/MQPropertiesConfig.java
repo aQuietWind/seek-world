@@ -22,10 +22,7 @@ public class MQPropertiesConfig {
     @AllArgsConstructor
     @NoArgsConstructor
     public static class Destinations {
-        private DestinationData update;
-        private DestinationData esSync;
-        private DestinationData register;
-        private DestinationData delete;
+        private DestinationData inform;
         private DestinationData imageDelete;
     }
 
