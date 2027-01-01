@@ -50,5 +50,49 @@ CREATE OR REPLACE TRIGGER trg_t_like_question_count_decrease AFTER UPDATE OF is_
 
 
 
+-- 文章点赞表
+drop table if exists "t_like_writing";
+CREATE TABLE "t_like_writing" (
+                                  id bigserial PRIMARY KEY, -- 新增自增主键，业务联合唯一
+                                  writing_id bigint NOT NULL ,
+                                  user_id bigint NOT NULL,
+                                  last_like_time timestamptz NOT NULL DEFAULT now(),
+                                  is_like boolean NOT NULL DEFAULT true,
+    -- 联合唯一约束：同一个用户 + 同一个问题只能一条
+                                  CONSTRAINT uk_writing_user UNIQUE (writing_id, user_id)
+);
+
+-- 文章点赞计数表
+drop table if exists t_like_writing_count;
+CREATE TABLE t_like_writing_count (
+                                      writing_id bigint PRIMARY KEY,
+                                      like_count int NOT NULL DEFAULT 0
+);
+
+-- 用户的文章点赞计数表
+drop table if exists t_like_writing_user_count;
+CREATE TABLE t_like_writing_user_count (
+                                           user_id bigint PRIMARY KEY,
+                                           like_count int NOT NULL DEFAULT 0
+);
+
+
+-- 自动增加文章点赞计数
+CREATE OR REPLACE FUNCTION fn_auto_increase_like_writing_count() RETURNS TRIGGER AS $$ BEGIN
+    IF (OLD.is_like=false or OLD IS NULL) AND NEW.is_like=true then
+        insert into t_like_writing_count (writing_id,like_count) VALUES (NEW.writing_id,1) ON CONFLICT (writing_id) DO UPDATE SET like_count = like_count + 1;
+insert into t_like_writing_user_count (user_id,like_count) VALUES (NEW.user_id,1) ON CONFLICT (user_id) DO UPDATE SET like_count = like_count + 1;
+END IF;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_like_writing_count_increase AFTER INSERT OR UPDATE OF is_like ON t_like_writing FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_like_writing_count();
+
+-- 自动减少文章点赞计数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_like_writing_count() RETURNS TRIGGER AS $$ BEGIN
+    IF OLD.is_like=true AND NEW.is_like=false then
+UPDATE t_like_writing_count SET like_count = like_count - 1 where writing_id=NEW.writing_id AND like_count>0;
+UPDATE t_like_writing_user_count SET like_count = like_count - 1 where user_id=NEW.user_id AND like_count>0;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_like_writing_count_decrease AFTER UPDATE OF is_like ON t_like_writing FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_writing_count();
 
 
