@@ -13,7 +13,6 @@ import seek.world.enums.enums.module.param.MQConfigEnums;
 import seek.world.enums.enums.module.param.ModuleEnums;
 import seek.world.enums.enums.module.param.ServerEnums;
 
-import java.util.Arrays;
 import java.util.List;
 
 @AutoConfiguration(PackageEnum.Full_Package_Prefix+ModuleEnums.IMPORT_FILE_NAME)
@@ -30,9 +29,6 @@ public class AutoConfig {
                     ServerEnums.MQ_BINDING_CONFIG_BASIC_DESTINATION_PREFIX + ServerEnums.USER,
                     MQPropertiesConfig.class
             ).get();
-
-            System.err.println(prop.getExchange());
-            System.err.println(Arrays.toString(prop.getBindings()));
 
             BindingRegisterBeanUtil.quickRegistrar(
                     PackageEnum.appendByFullPackage("binding"),
