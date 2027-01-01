@@ -22,4 +22,15 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <dependencies>
+        <dependency>
+            <groupId>seek.starter.starter.mq</groupId>
+            <artifactId>rabbitmq-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>seek.world.enums</groupId>
+            <artifactId>enums-module-param</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
 </project>

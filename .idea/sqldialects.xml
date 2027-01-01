@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/DBScript/admin/db_postgresql_script.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/DBScript/chat/db_postgresql_script.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/DBScript/collect/db_postgresql_script.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/DBScript/comment/db_postgresql_script.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/DBScript/fiction/db_postgresql_script.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/DBScript/follow/db_postgresql_script.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/DBScript/like/db_postgresql_script.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/DBScript/question/db_postgresql_script.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/DBScript/report/db_postgresql_script.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/DBScript/share/db_postgresql_script.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/DBScript/story/db_postgresql_script.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/DBScript/suggestion/db_postgresql_script.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/DBScript/writing/db_postgresql_script.sql" dialect="GenericSQL" />
   </component>
 </project>
