@@ -10,10 +10,10 @@ import java.time.OffsetDateTime;
 @NoArgsConstructor
 @Data
 public class ReplyEntity {
-    reply_id
-            suggestion_id
-    replied_user_id
-            reply_admin_id
-    reply_text
-            create_time
+    private Long replyId;
+    private Long suggestionId;
+    private Long repliedUserId;
+    private Long replyAdminId;
+    private String replyText;
+    private OffsetDateTime createTime;
 }

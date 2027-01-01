@@ -4,17 +4,19 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.OffsetDateTime;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 public class SuggestionEntity {
-    suggestion_id
-            suggest_user_id
-    handle_admin_id
-            suggestion_text
-    suggestion_image_url
-            create_time
-    handle_time
-            is_handle
-    is_lock
+    private Long suggestionId;
+    private Long suggestUserId;
+    private Long handleAdminId;
+    private String suggestionText;
+    private String suggestionImageUrl;
+    private OffsetDateTime createTime;
+    private OffsetDateTime handleTime;
+    private String handled;
+    private String locked;
 }
