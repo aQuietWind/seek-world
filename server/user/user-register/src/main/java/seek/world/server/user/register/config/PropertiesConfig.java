@@ -6,12 +6,12 @@ import lombok.NoArgsConstructor;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
-import seek.world.server.user.register.enums.ModuleEnum;
+import seek.world.server.user.register.enums.ServerEnum;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-@ConfigurationProperties(ModuleEnum.CONFIG_NAME)
+@ConfigurationProperties(ServerEnum.CONFIG_NAME)
 @Configuration
 public class PropertiesConfig {
     private RedisKey redisKey;
