@@ -4,9 +4,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import seek.starter.starter.db.redis.aop.help.starter.core.CooldownMark;
+import seek.world.server.user.login.enums.RequestPathEnum;
 
 @RestController
-@RequestMapping("132")
+@RequestMapping(RequestPathEnum.LOGIN)
 public class LoginController {
 
     @GetMapping

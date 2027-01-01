@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
+import seek.starter.starter.support.config.object.common.caffeine.RedisJvmCaffeineData;
 import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
 import seek.world.server.user.login.enums.ServerEnum;
 
@@ -15,12 +16,14 @@ import seek.world.server.user.login.enums.ServerEnum;
 @Configuration
 public class PropertiesConfig {
     private RedisKey redisKey;
+    private RedisJvmCaffeineData phoneCaffeine;
+    private RedisJvmCaffeineData passwordCaffeine;
 
     @AllArgsConstructor
     @NoArgsConstructor
     @Data
     public static class RedisKey {
-        private RedisKeyData registerOtp;
-        private RedisKeyData userId;
+        private RedisKeyData loginOtp;
+        private RedisKeyData updatePasswordOtp;
     }
 }
