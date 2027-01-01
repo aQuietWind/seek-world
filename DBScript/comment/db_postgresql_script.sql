@@ -1,6 +1,7 @@
 -- 数据库为 seek_world_server_comment
 
 
+
 -- 文章一级评论表
 drop table if exists "t_comment_writing_first";
 CREATE TABLE "t_comment_writing_first" (
@@ -215,14 +216,14 @@ CREATE OR REPLACE TRIGGER trg_t_comment_fiction_count_decrease AFTER UPDATE OF i
 
 -- 自动增加小说章节评论计数
 CREATE OR REPLACE FUNCTION fn_auto_increase_comment_fiction_chapter_count() RETURNS TRIGGER AS $$ BEGIN
-    insert into t_comment_fiction_chapter_count (fiction_chapter_id,comment_count) VALUES (NEW.fiction_chapter_id,1) ON CONFLICT (fiction_chapter_id) DO
+    insert into t_comment_fiction_chapter_count (fiction_chapter_id,comment_count) VALUES (NEW.chapter_id,1) ON CONFLICT (fiction_chapter_id) DO
 UPDATE SET comment_count = comment_count + 1;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_comment_fiction_chapter_count_increase AFTER INSERT ON t_comment_fiction_chapter FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_comment_fiction_chapter_count();
 -- 自动减少小说章节评论计数
 CREATE OR REPLACE FUNCTION fn_auto_decrease_comment_fiction_chapter_count() RETURNS TRIGGER AS $$ BEGIN
     IF OLD.is_delete=false AND NEW.is_delete=true then
-UPDATE t_comment_fiction_count SET comment_count= comment_count - 1 where fiction_id=NEW.fiction_id;
+UPDATE t_comment_fiction_chapter_count SET comment_count= comment_count - 1 where fiction_chapter_id=NEW.chapter_id;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_comment_fiction_chapter_count_decrease AFTER UPDATE OF is_delete ON t_comment_fiction_chapter FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_comment_fiction_chapter_count();
@@ -231,14 +232,14 @@ CREATE OR REPLACE TRIGGER trg_t_comment_fiction_chapter_count_decrease AFTER UPD
 
 -- 自动增加故事系列评论计数
 CREATE OR REPLACE FUNCTION fn_auto_increase_comment_story_series_count() RETURNS TRIGGER AS $$ BEGIN
-    insert into t_comment_story_series_count (series_id,comment_count) VALUES (NEW.story_series_id,1) ON CONFLICT (series_id) DO
+    insert into t_comment_story_series_count (series_id,comment_count) VALUES (NEW.series_id,1) ON CONFLICT (series_id) DO
 UPDATE SET comment_count = comment_count + 1;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_comment_story_series_count_increase AFTER INSERT ON t_comment_story_series FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_comment_story_series_count();
 -- 自动减少故事系列评论计数
 CREATE OR REPLACE FUNCTION fn_auto_decrease_comment_story_series_count() RETURNS TRIGGER AS $$ BEGIN
     IF OLD.is_delete=false AND NEW.is_delete=true then
-UPDATE t_comment_story_series_count SET comment_count= comment_count - 1 where series_id=NEW.story_series_id;
+UPDATE t_comment_story_series_count SET comment_count= comment_count - 1 where series_id=NEW.series_id;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_comment_story_series_count_decrease AFTER UPDATE OF is_delete ON t_comment_story_series FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_comment_story_series_count();
