@@ -7,7 +7,7 @@ import seek.starter.starter.db.redis.aop.help.starter.core.CooldownMark;
 
 @RestController
 @RequestMapping("132")
-public class RegisterController {
+public class LoginController {
 
     @GetMapping
     @CooldownMark
