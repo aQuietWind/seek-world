@@ -13,10 +13,9 @@
     <artifactId>enums</artifactId>
     <packaging>pom</packaging>
     <modules>
-        <module>enums-request-path</module>
-        <module>enums-request-parma</module>
         <module>enums-mapper-param</module>
         <module>enums-module-param</module>
+        <module>enums-request-param</module>
     </modules>
 
     <properties>
