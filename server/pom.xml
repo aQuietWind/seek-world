@@ -21,6 +21,10 @@
 
     <dependencies>
         <dependency>
+            <groupId>seek.starter.gather</groupId>
+            <artifactId>ali-cloud-rabbitmq-web-starter</artifactId>
+        </dependency>
+        <dependency>
             <groupId>seek.world.enums</groupId>
             <artifactId>enums-module-param</artifactId>
             <version>${project.version}</version>

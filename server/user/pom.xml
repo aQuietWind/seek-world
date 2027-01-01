@@ -26,4 +26,11 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <dependencies>
+        <dependency>
+            <groupId>seek.world.config.mq</groupId>
+            <artifactId>config-mq-user</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
 </project>
