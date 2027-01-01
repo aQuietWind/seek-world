@@ -2,6 +2,7 @@
 
 
 
+
 -- 提问点赞表
 drop table if exists "t_like_question";
 CREATE TABLE "t_like_question" (
@@ -189,7 +190,7 @@ UPDATE t_like_fiction_chapter_count SET like_count = like_count - 1 where fictio
 UPDATE t_like_fiction_chapter_user_count SET like_count = like_count - 1 where user_id=NEW.user_id AND like_count>0;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
-CREATE OR REPLACE TRIGGER trg_t_like_fiction_chapter_count_increase AFTER UPDATE OF is_like ON t_like_fiction_chapter FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_fiction_chapter_count();
+CREATE OR REPLACE TRIGGER trg_t_like_fiction_chapter_count_decrease AFTER UPDATE OF is_like ON t_like_fiction_chapter FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_fiction_chapter_count();
 
 
 
@@ -285,7 +286,7 @@ UPDATE t_like_story_count SET like_count = like_count - 1 where story_id=NEW.sto
 UPDATE t_like_story_user_count SET like_count = like_count - 1 where user_id=NEW.user_id AND like_count>0;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
-CREATE OR REPLACE TRIGGER trg_t_like_story_count_increase AFTER UPDATE OF is_like ON t_like_story FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_story_count();
+CREATE OR REPLACE TRIGGER trg_t_like_story_count_decrease AFTER UPDATE OF is_like ON t_like_story FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_story_count();
 
 
 
@@ -333,7 +334,7 @@ UPDATE t_like_share_count SET like_count = like_count - 1 where share_id=NEW.sha
 UPDATE t_like_share_user_count SET like_count = like_count - 1 where user_id=NEW.user_id AND like_count>0;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
-CREATE OR REPLACE TRIGGER trg_t_like_share_count_increase AFTER UPDATE OF is_like ON t_like_share FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_share_count();
+CREATE OR REPLACE TRIGGER trg_t_like_share_count_decrease AFTER UPDATE OF is_like ON t_like_share FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_share_count();
 
 
 
@@ -372,7 +373,7 @@ CREATE OR REPLACE FUNCTION fn_auto_decrease_like_comment_count() RETURNS TRIGGER
 UPDATE t_like_comment_count SET like_count = like_count - 1 where comment_id=NEW.comment_id AND like_count>0;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
-CREATE OR REPLACE TRIGGER trg_t_like_comment_count_increase AFTER UPDATE OF is_like ON t_like_comment FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_comment_count();
+CREATE OR REPLACE TRIGGER trg_t_like_comment_count_decrease AFTER UPDATE OF is_like ON t_like_comment FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_comment_count();
 
 
 

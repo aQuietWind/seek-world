@@ -6,7 +6,7 @@ drop table if exists "t_suggestion_user";
 CREATE TABLE "t_suggestion_user" (
                                      suggestion_id bigserial PRIMARY KEY,
                                      suggest_user_id bigint NOT NULL,
-                                     handle_admin_id bigint NOT NULL,
+                                     handle_admin_id bigint,
                                      suggestion_text text NOT NULL,
                                      suggestion_image_url varchar(100),
                                      create_time timestamptz NOT NULL DEFAULT now(),
@@ -29,3 +29,5 @@ CREATE TABLE "t_reply_user" (
 );
 create index "idx_reply_user_id" on "t_reply_user" (replied_user_id);
 create index "idx_reply_admin_id" on "t_reply_user" (reply_admin_id);
+
+

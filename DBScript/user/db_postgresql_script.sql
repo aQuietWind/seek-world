@@ -10,7 +10,6 @@ CREATE TABLE "t_user_credentials" (
                                       create_time timestamptz NOT NULL DEFAULT now(),
                                       is_delete boolean NOT NULL DEFAULT false
 );
-create index "idx_phone" on "t_user_credentials" (phone_number);
 
 
 -- 用户信息表
@@ -18,7 +17,7 @@ drop table if exists "t_user";
 CREATE TABLE "t_user" (
                                       user_id bigint PRIMARY KEY,
                                       username varchar(20) NOT NULL,
-                                      header_image_url varchar(100) NOT NULL ,
+                                      header_image_url varchar(100) ,
                                       sex int,
                                       signature varchar(100),
                                       birthday timestamptz,

@@ -2,17 +2,18 @@
 
 
 
+
 -- 举报表
 drop table if exists "t_report_user";
 CREATE TABLE "t_report_user" (
                                  report_id bigserial PRIMARY KEY,
                                  reported_user_id bigint NOT NULL,
                                  report_user_id bigint NOT NULL,
-                                 handle_admin_id bigint NOT NULL,
+                                 handle_admin_id bigint,
                                  report_text text NOT NULL,
                                  report_image_url varchar(100),
                                  create_time timestamptz NOT NULL DEFAULT now(),
-                                 handle_time timestamptz NOT NULL,
+                                 handle_time timestamptz,
                                  is_handle boolean NOT NULL DEFAULT false,
                                  is_lock boolean NOT NULL DEFAULT false
 );
@@ -45,3 +46,4 @@ CREATE TABLE "t_block_user" (
 );
 create index "idx_block_user_id" on "t_block_user" (blocked_user_id);
 create index "idx_block_admin_id" on "t_block_user" (block_admin_id);
+

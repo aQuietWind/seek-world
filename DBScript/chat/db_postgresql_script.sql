@@ -45,7 +45,8 @@ create index "idx_message_user_id" on "t_chat_message" (user_id);
 -- 自动新增聊天室
 CREATE OR REPLACE FUNCTION fn_auto_insert_chat_room() RETURNS TRIGGER AS $$ BEGIN
     IF OLD.is_reply=false AND OLD.is_agree=false AND NEW.is_reply=true AND NEW.is_agree=true then
-        INSERT INTO t_chat_room (first_user_id, second_user_id) VALUES (NEW.apply_user_id,NEW.reply_user_id);
+        INSERT INTO t_chat_room (first_user_id, second_user_id) VALUES (LEAST(NEW.apply_user_id,NEW.reply_user_id),GREATEST(NEW.apply_user_id,NEW.reply_user_id))
+            ON CONFLICT(first_user_id, second_user_id) DO UPDATE SET is_delete=false;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_chat_room_insert AFTER UPDATE OF is_reply,is_agree ON t_chat_room_apply FOR EACH ROW EXECUTE FUNCTION fn_auto_insert_chat_room();
@@ -55,5 +56,4 @@ CREATE OR REPLACE FUNCTION fn_auto_sync_chat_room() RETURNS TRIGGER AS $$ BEGIN
 UPDATE t_chat_room SET last_chat_time=NOW() WHERE room_id=NEW.room_id;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_chat_room_sync AFTER INSERT ON t_chat_message FOR EACH ROW EXECUTE FUNCTION fn_auto_sync_chat_room();
-
 

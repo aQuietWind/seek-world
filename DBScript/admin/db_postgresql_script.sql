@@ -18,7 +18,7 @@ CREATE TABLE "t_admin_apply" (
 drop table if exists "t_admin";
 CREATE TABLE "t_admin" (
                            admin_id bigserial PRIMARY KEY,
-                           admin_name bigint NOT NULL,
+                           admin_name varchar(40) NOT NULL,
                            phone_number varchar(40) NOT NULL UNIQUE ,
                            id_card varchar(40) NOT NULL,
                            image_url varchar(100),

@@ -13,7 +13,7 @@ CREATE TABLE "t_writing" (
                              image_count int NOT NULL DEFAULT 0,
                              topic jsonb,
                              check_state int NOT NULL DEFAULT 0,
-                             create_time jsonb NOT NULL DEFAULT now(),
+                             create_time jsonb NOT NULL,
                              is_delete boolean NOT NULL DEFAULT false
 );
 create index "idx_question" on "t_writing" (question_id);

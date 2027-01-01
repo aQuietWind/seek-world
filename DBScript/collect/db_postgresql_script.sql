@@ -3,7 +3,6 @@
 
 
 
-
 -- 提问收藏表
 drop table if exists "t_collect_question";
 CREATE TABLE "t_collect_question" (
@@ -191,7 +190,7 @@ UPDATE t_collect_fiction_chapter_count SET collect_count = collect_count - 1 whe
 UPDATE t_collect_fiction_chapter_user_count SET collect_count = collect_count - 1 where user_id=NEW.user_id AND collect_count>0;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
-CREATE OR REPLACE TRIGGER trg_t_collect_fiction_chapter_count_increase AFTER UPDATE OF is_collect ON t_collect_fiction_chapter FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_collect_fiction_chapter_count();
+CREATE OR REPLACE TRIGGER trg_t_collect_fiction_chapter_count_decrease AFTER UPDATE OF is_collect ON t_collect_fiction_chapter FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_collect_fiction_chapter_count();
 
 
 
@@ -287,7 +286,7 @@ UPDATE t_collect_story_count SET collect_count = collect_count - 1 where story_i
 UPDATE t_collect_story_user_count SET collect_count = collect_count - 1 where user_id=NEW.user_id AND collect_count>0;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
-CREATE OR REPLACE TRIGGER trg_t_collect_story_count_increase AFTER UPDATE OF is_collect ON t_collect_story FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_collect_story_count();
+CREATE OR REPLACE TRIGGER trg_t_collect_story_count_decrease AFTER UPDATE OF is_collect ON t_collect_story FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_collect_story_count();
 
 
 
@@ -335,4 +334,5 @@ UPDATE t_collect_share_count SET collect_count = collect_count - 1 where share_i
 UPDATE t_collect_share_user_count SET collect_count = collect_count - 1 where user_id=NEW.user_id AND collect_count>0;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
-CREATE OR REPLACE TRIGGER trg_t_collect_share_count_increase AFTER UPDATE OF is_collect ON t_collect_share FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_collect_share_count();
+CREATE OR REPLACE TRIGGER trg_t_collect_share_count_decrease AFTER UPDATE OF is_collect ON t_collect_share FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_collect_share_count();
+
