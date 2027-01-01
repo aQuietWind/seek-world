@@ -183,3 +183,101 @@ UPDATE t_like_fiction_chapter_user_count SET like_count = like_count - 1 where u
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_like_fiction_chapter_count_increase AFTER UPDATE OF is_like ON t_like_fiction_chapter FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_fiction_chapter_count();
+
+
+
+
+-- 故事系列点赞表
+drop table if exists "t_like_story_series";
+CREATE TABLE "t_like_story_series" (
+                                       id bigserial PRIMARY KEY, -- 新增自增主键，业务联合唯一
+                                       series_id bigint NOT NULL ,
+                                       user_id bigint NOT NULL,
+                                       last_like_time timestamptz NOT NULL DEFAULT now(),
+                                       is_like boolean NOT NULL DEFAULT true,
+    -- 联合唯一约束：同一个用户 + 同一个故事系列只能一条
+                                       CONSTRAINT uk_series_user UNIQUE (series_id, user_id)
+);
+
+-- 故事系列点赞计数表
+drop table if exists t_like_story_series_count;
+CREATE TABLE t_like_story_series_count (
+                                           series_id bigint PRIMARY KEY,
+                                           like_count int NOT NULL DEFAULT 0
+);
+
+-- 用户的故事系列点赞计数表
+drop table if exists t_like_story_series_user_count;
+CREATE TABLE t_like_story_series_user_count (
+                                                user_id bigint PRIMARY KEY,
+                                                like_count int NOT NULL DEFAULT 0
+);
+
+
+-- 自动增加故事系列点赞计数
+CREATE OR REPLACE FUNCTION fn_auto_increase_like_story_series_count() RETURNS TRIGGER AS $$ BEGIN
+    IF (OLD.is_like=false or OLD IS NULL) AND NEW.is_like=true then
+        insert into t_like_story_series_count (series_id,like_count) VALUES (NEW.series_id,1) ON CONFLICT (series_id) DO UPDATE SET like_count = like_count + 1;
+insert into t_like_story_series_user_count (user_id,like_count) VALUES (NEW.user_id,1) ON CONFLICT (user_id) DO UPDATE SET like_count = like_count + 1;
+END IF;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_like_story_series_count_increase AFTER INSERT OR UPDATE OF is_like ON t_like_story_series FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_like_story_series_count();
+
+-- 自动减少故事系列点赞计数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_like_story_series_count() RETURNS TRIGGER AS $$ BEGIN
+    IF OLD.is_like=true AND NEW.is_like=false then
+UPDATE t_like_story_series_count SET like_count = like_count - 1 where series_id=NEW.series_id AND like_count>0;
+UPDATE t_like_story_series_user_count SET like_count = like_count - 1 where user_id=NEW.user_id AND like_count>0;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_like_story_series_count_decrease AFTER UPDATE OF is_like ON t_like_story_series FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_story_series_count();
+
+
+
+
+-- 小说故事点赞表
+drop table if exists "t_like_story";
+CREATE TABLE "t_like_story" (
+                                id bigserial PRIMARY KEY, -- 新增自增主键，业务联合唯一
+                                story_id bigint NOT NULL ,
+                                user_id bigint NOT NULL,
+                                last_like_time timestamptz NOT NULL DEFAULT now(),
+                                is_like boolean NOT NULL DEFAULT true,
+    -- 联合唯一约束：同一个用户 + 同一个故事只能一条
+                                CONSTRAINT uk_story_user UNIQUE (story_id, user_id)
+);
+
+-- 小说故事点赞计数表
+drop table if exists t_like_story_count;
+CREATE TABLE t_like_story_count (
+                                    story_id bigint PRIMARY KEY,
+                                    like_count int NOT NULL DEFAULT 0
+);
+
+-- 用户的故事点赞计数表
+drop table if exists t_like_story_user_count;
+CREATE TABLE t_like_story_user_count (
+                                         user_id bigint PRIMARY KEY,
+                                         like_count int NOT NULL DEFAULT 0
+);
+
+
+-- 自动增加故事点赞计数
+CREATE OR REPLACE FUNCTION fn_auto_increase_like_story_count() RETURNS TRIGGER AS $$ BEGIN
+    IF (OLD.is_like=false or OLD IS NULL) AND NEW.is_like=true then
+        insert into t_like_story_count (story_id,like_count) VALUES (NEW.story_id,1) ON CONFLICT (story_id) DO UPDATE SET like_count = like_count + 1;
+insert into t_like_story_user_count (user_id,like_count) VALUES (NEW.user_id,1) ON CONFLICT (user_id) DO UPDATE SET like_count = like_count + 1;
+END IF;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_like_story_count_increase AFTER INSERT OR UPDATE OF is_like ON t_like_story FOR EACH ROW EXECUTE FUNCTION fn_auto_increase_like_story_count();
+
+-- 自动减少故事点赞计数
+CREATE OR REPLACE FUNCTION fn_auto_decrease_like_story_count() RETURNS TRIGGER AS $$ BEGIN
+    IF OLD.is_like=true AND NEW.is_like=false then
+UPDATE t_like_story_count SET like_count = like_count - 1 where story_id=NEW.story_id AND like_count>0;
+UPDATE t_like_story_user_count SET like_count = like_count - 1 where user_id=NEW.user_id AND like_count>0;
+END IF ;
+RETURN NEW; END; $$ LANGUAGE plpgsql;
+CREATE OR REPLACE TRIGGER trg_t_like_story_count_increase AFTER UPDATE OF is_like ON t_like_story FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_story_count();
+
+
