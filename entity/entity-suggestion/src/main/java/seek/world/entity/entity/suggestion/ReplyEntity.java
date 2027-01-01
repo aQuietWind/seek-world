@@ -10,5 +10,10 @@ import java.time.OffsetDateTime;
 @NoArgsConstructor
 @Data
 public class ReplyEntity {
-
+    reply_id
+            suggestion_id
+    replied_user_id
+            reply_admin_id
+    reply_text
+            create_time
 }

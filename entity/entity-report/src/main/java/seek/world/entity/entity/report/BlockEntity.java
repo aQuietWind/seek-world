@@ -8,4 +8,12 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Data
 public class BlockEntity {
+    block_id
+            blocked_user_id
+    block_admin_id
+            block_hours
+    block_text
+            end_time
+    create_time
+            is_release
 }

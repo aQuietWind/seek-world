@@ -25,7 +25,7 @@ CREATE TABLE "t_warn_user" (
                                warn_id bigserial PRIMARY KEY,
                                warned_user_id bigint NOT NULL,
                                warn_admin_id bigint NOT NULL,
-                               report_text text NOT NULL,
+                               warn_text text NOT NULL,
                                create_time timestamptz NOT NULL DEFAULT now()
 );
 create index "idx_warn_user_id" on "t_warn_user" (warned_user_id);

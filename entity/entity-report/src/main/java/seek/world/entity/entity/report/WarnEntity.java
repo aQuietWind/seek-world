@@ -8,4 +8,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Data
 public class WarnEntity {
+    warn_id
+            warned_user_id
+    warn_admin_id
+            warn_text
+    create_time
 }
