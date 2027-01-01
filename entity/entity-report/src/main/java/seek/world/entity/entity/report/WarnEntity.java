@@ -4,13 +4,15 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.OffsetDateTime;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 public class WarnEntity {
-    warn_id
-            warned_user_id
-    warn_admin_id
-            warn_text
-    create_time
+    private Long warnId;
+    private Long warnedUserId;
+    private Long warnAdminId;
+    private String warnText;
+    private OffsetDateTime createTime;
 }

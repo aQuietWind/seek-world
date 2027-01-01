@@ -4,16 +4,18 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.OffsetDateTime;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 public class BlockEntity {
-    block_id
-            blocked_user_id
-    block_admin_id
-            block_hours
-    block_text
-            end_time
-    create_time
-            is_release
+    private Long blockId;
+    private Long blockedUserId;
+    private Long blockAdminId;
+    private Integer blockHours;
+    private String blockText;
+    private OffsetDateTime endTime;
+    private OffsetDateTime createTime;
+    private Boolean released;
 }
