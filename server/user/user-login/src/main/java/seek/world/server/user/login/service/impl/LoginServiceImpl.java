@@ -1,12 +1,16 @@
 package seek.world.server.user.login.service.impl;
 
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import seek.starter.starter.db.redis.starter.core.OtpTemplate;
+import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
+import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
+import seek.starter.starter.support.config.object.web.context.RequestContextStore;
 import seek.starter.starter.web.jwt.starter.core.TokenTemplate;
+import seek.world.enums.enums.module.param.RoleEnums;
 import seek.world.server.user.login.caffeine.PasswordCaffeine;
-import seek.world.server.user.login.caffeine.PhoneCaffeine;
 import seek.world.server.user.login.config.PropertiesConfig;
 import seek.world.server.user.login.mapper.LoginMapper;
 import seek.world.server.user.login.service.LoginService;
@@ -14,7 +18,6 @@ import seek.world.server.user.login.service.LoginService;
 @Service
 public class LoginServiceImpl implements LoginService {
 
-    private final PhoneCaffeine phoneCaffeine;
     private final PasswordCaffeine passwordCaffeine;
     private final OtpTemplate otpTemplate;
     private final PasswordEncoder passwordEncoder;
@@ -22,10 +25,9 @@ public class LoginServiceImpl implements LoginService {
     private final PropertiesConfig.RedisKey redisKey;
     private final TokenTemplate tokenTemplate;
     @Autowired
-    public LoginServiceImpl(PhoneCaffeine phoneCaffeine,PasswordCaffeine passwordCaffeine
+    public LoginServiceImpl(PasswordCaffeine passwordCaffeine
             ,OtpTemplate otpTemplate,PasswordEncoder passwordEncoder,LoginMapper loginMapper,PropertiesConfig propertiesConfig
             ,TokenTemplate tokenTemplate){
-        this.phoneCaffeine = phoneCaffeine;
         this.passwordCaffeine = passwordCaffeine;
         this.otpTemplate = otpTemplate;
         this.passwordEncoder = passwordEncoder;
@@ -34,10 +36,11 @@ public class LoginServiceImpl implements LoginService {
         this.tokenTemplate = tokenTemplate;
     }
 
+
     @Override
-    public void loginByPhone(String phone, String otp) {
+    public void loginByPhone(String phone, String otp, HttpServletResponse response) {
         otpTemplate.checkOtp(redisKey.getLoginOtp(),phone,otp);
-        tokenTemplate
+        tokenTemplate.getAndRecordToken(loginMapper.loginByPhone(phone),response,RoleEnums.USER);
     }
 
     @Override
@@ -46,12 +49,15 @@ public class LoginServiceImpl implements LoginService {
     }
 
     @Override
-    public void loginByPassword(String phone, String password) {
-
+    public void loginByPassword(String phone, String password, HttpServletResponse response) {
+        if (!passwordEncoder.matches(password,passwordCaffeine.getAndAutoLoadOnlyRedis(phone,loginMapper::loginGetPassword))){
+            throw new BizException(ErrorCodeEnum.PARAM_ERROR,"手机号或者密码错误");
+        }
+        tokenTemplate.getAndRecordToken(loginMapper.loginByPhone(phone),response,RoleEnums.USER);
     }
 
     @Override
-    public void refresh() {
-
+    public void refresh(long userId,HttpServletResponse response) {
+        tokenTemplate.getAndRecordToken(userId,response,RoleEnums.USER);
     }
 }

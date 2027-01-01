@@ -1,4 +1,4 @@
 package seek.world.enums.enums.request.param;
 
-public class RequestParmaEnum {
+public class RequestParmaEnums {
 }

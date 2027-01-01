@@ -5,5 +5,5 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface LoginMapper {
     Long loginByPhone(String phone);
-    Long loginByPassword(String phone, String password);
+    String loginGetPassword(String phone);
 }

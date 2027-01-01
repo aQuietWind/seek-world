@@ -7,7 +7,7 @@ import seek.starter.starter.db.redis.starter.core.RedisTemplate;
 import seek.world.server.user.login.config.PropertiesConfig;
 
 @Component
-public class PasswordCaffeine extends JvmCaffeineParent<Long,String> {
+public class PasswordCaffeine extends JvmCaffeineParent<String,String> {
     @Autowired
     public PasswordCaffeine(RedisTemplate redisTemplate, Class<String> resultClass, PropertiesConfig propertiesConfig) {
         super(redisTemplate, resultClass, propertiesConfig.getPasswordCaffeine());
