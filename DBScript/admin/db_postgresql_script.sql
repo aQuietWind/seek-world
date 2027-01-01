@@ -1,5 +1,6 @@
 -- 数据库为 seek_world_server_admin
 
+BEGIN;
 
 -- 管理员申请表
 drop table if exists "t_admin_apply";
@@ -35,3 +36,5 @@ CREATE OR REPLACE FUNCTION fn_auto_insert_admin() RETURNS TRIGGER AS $$ BEGIN
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_admin_insert AFTER UPDATE OF is_reply,is_agree ON t_admin_apply FOR EACH ROW EXECUTE FUNCTION fn_auto_insert_admin();
+
+COMMIT;

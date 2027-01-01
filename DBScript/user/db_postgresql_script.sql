@@ -1,5 +1,6 @@
 -- 数据库为 seek_world_server_user
 
+BEGIN;
 -- 用户账户表
 drop table if exists "t_user_credentials";
 CREATE TABLE "t_user_credentials" (
@@ -41,3 +42,5 @@ update t_user_credentials set phone_number=concat(user_id,':',phone_number),is_d
 END IF;
 RETURN NEW; END;$$ LANGUAGE plpgsql;
 CREATE OR REPLACE  TRIGGER trg_t_user_credentials_delete AFTER UPDATE OF is_delete ON t_user FOR EACH ROW EXECUTE FUNCTION fn_auto_delete_user_credentials();
+
+COMMIT;

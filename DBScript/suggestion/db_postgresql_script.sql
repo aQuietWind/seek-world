@@ -1,6 +1,6 @@
 -- 数据库为 seek_world_server_suggestion
 
-
+BEGIN;
 -- 建议表
 drop table if exists "t_suggestion_user";
 CREATE TABLE "t_suggestion_user" (
@@ -30,4 +30,4 @@ CREATE TABLE "t_reply_user" (
 create index "idx_reply_user_id" on "t_reply_user" (replied_user_id);
 create index "idx_reply_admin_id" on "t_reply_user" (reply_admin_id);
 
-
+COMMIT ;

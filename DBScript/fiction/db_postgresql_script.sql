@@ -1,5 +1,7 @@
 -- 数据库为 seek_world_server_fiction
 
+BEGIN;
+
 -- 小说信息表
 drop table if exists "t_fiction";
 CREATE TABLE "t_fiction" (
@@ -77,3 +79,5 @@ UPDATE t_fiction_chapter SET is_delete=true where fiction_id=NEW.fiction_id;
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_fiction_chapter_count_delete AFTER UPDATE OF is_delete ON t_fiction FOR EACH ROW EXECUTE FUNCTION fn_auto_delete_fiction_chapter();
+
+COMMIT;

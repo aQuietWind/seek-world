@@ -1,5 +1,6 @@
 -- 数据库为 seek_world_server_writing
 
+BEGIN;
 -- 文章信息表
 drop table if exists "t_writing";
 CREATE TABLE "t_writing" (
@@ -50,3 +51,5 @@ UPDATE t_user_writing_count SET writing_count = writing_count - 1 where user_id=
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_writing_count_decrease AFTER UPDATE OF is_delete ON t_writing FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_writing_count();
+
+COMMIT;

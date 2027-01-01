@@ -1,6 +1,6 @@
 -- 数据库为 seek_world_server_share
 
-
+BEGIN;
 -- 分享信息表
 drop table if exists "t_share";
 CREATE TABLE "t_share" (
@@ -39,3 +39,5 @@ UPDATE t_user_share_count SET share_count= t_user_share_count.share_count - 1 wh
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_share_count_decrease AFTER UPDATE OF is_delete ON t_share FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_share_count();
+
+COMMIT ;

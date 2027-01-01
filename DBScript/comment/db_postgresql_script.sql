@@ -1,6 +1,6 @@
 -- 数据库为 seek_world_server_comment
 
-
+BEGIN;
 
 -- 文章一级评论表
 drop table if exists "t_comment_writing_first";
@@ -276,5 +276,5 @@ END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_comment_share_count_decrease AFTER UPDATE OF is_delete ON t_comment_share FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_comment_share_count();
 
-
+COMMIT;
 

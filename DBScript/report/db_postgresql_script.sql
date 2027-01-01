@@ -1,8 +1,7 @@
 -- 数据库为 seek_world_server_report
 
 
-
-
+BEGIN;
 -- 举报表
 drop table if exists "t_report_user";
 CREATE TABLE "t_report_user" (
@@ -47,3 +46,4 @@ CREATE TABLE "t_block_user" (
 create index "idx_block_user_id" on "t_block_user" (blocked_user_id);
 create index "idx_block_admin_id" on "t_block_user" (block_admin_id);
 
+COMMIT ;

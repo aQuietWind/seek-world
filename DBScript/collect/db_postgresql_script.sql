@@ -1,7 +1,7 @@
 -- 数据库为 seek_world_server_collect
 
 
-
+BEGIN;
 
 -- 提问收藏表
 drop table if exists "t_collect_question";
@@ -336,3 +336,4 @@ END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_collect_share_count_decrease AFTER UPDATE OF is_collect ON t_collect_share FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_collect_share_count();
 
+COMMIT;

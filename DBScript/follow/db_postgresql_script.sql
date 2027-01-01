@@ -1,5 +1,6 @@
 -- 数据库为 seek_world_server_follow
 
+BEGIN;
 
 -- 关注表
 drop table if exists "t_follow";
@@ -48,3 +49,4 @@ END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_follow_count_increase AFTER UPDATE OF is_follow ON t_follow FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_follow_count();
 
+COMMIT;

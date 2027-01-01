@@ -1,7 +1,7 @@
 -- 数据库为 seek_world_server_like
 
 
-
+BEGIN;
 
 -- 提问点赞表
 drop table if exists "t_like_question";
@@ -375,5 +375,5 @@ END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_like_comment_count_decrease AFTER UPDATE OF is_like ON t_like_comment FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_like_comment_count();
 
-
+COMMIT;
 

@@ -1,5 +1,7 @@
 -- 数据库为 seek_world_server_question
 
+BEGIN;
+
 -- 提问信息表
 drop table if exists "t_question";
 CREATE TABLE "t_question" (
@@ -38,3 +40,5 @@ UPDATE t_user_question_count SET question_count = t_user_question_count.question
 END IF ;
 RETURN NEW; END; $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER trg_t_question_count_decrease AFTER UPDATE OF is_delete ON t_question FOR EACH ROW EXECUTE FUNCTION fn_auto_decrease_question_count();
+
+COMMIT ;
