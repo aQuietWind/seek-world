@@ -24,6 +24,11 @@
             <groupId>seek.starter.starter.web</groupId>
             <artifactId>password-desensitization-starter</artifactId>
         </dependency>
+        <dependency>
+            <groupId>seek.world.config.mq</groupId>
+            <artifactId>config-mq-user</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 
     <properties>
