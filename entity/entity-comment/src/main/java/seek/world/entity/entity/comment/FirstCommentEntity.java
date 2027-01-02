@@ -17,6 +17,7 @@ public class FirstCommentEntity {
     private String imageUrl;
     private Integer type;
     private Integer secondCommentCount;
+    private Integer likeCount;
     private OffsetDateTime createTime;
     private Boolean deleted;
 }

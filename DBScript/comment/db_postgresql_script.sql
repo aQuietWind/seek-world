@@ -12,11 +12,14 @@ CREATE TABLE t_comment_first (
                                  image_url varchar(100),
                                  type int NOT NULL,
                                  second_comment_count int NOT NULL DEFAULT 0,
+                                 like_count int NOT NULL DEFAULT 0,
                                  create_time timestamptz NOT NULL DEFAULT now(),
                                  is_delete boolean NOT NULL DEFAULT false
 );
 create index "idx_comment_target_id" on t_comment_first (target_id);
 create index "idx_comment_user_id" on t_comment_first (user_id);
+create index "idx_comment_second_count" on t_comment_first (second_comment_count);
+create index "idx_comment_like_count" on t_comment_first (like_count);
 create index "idx_comment_create_time" on t_comment_first (create_time);
 
 -- 二级评论表
@@ -27,11 +30,13 @@ CREATE TABLE t_comment_second (
                                   user_id bigint NOT NULL,
                                   comment_text text NOT NULL default '',
                                   image_url varchar(100),
+                                  like_count int NOT NULL DEFAULT 0,
                                   create_time timestamptz NOT NULL DEFAULT now(),
                                   is_delete boolean NOT NULL DEFAULT false
 );
 create index "idx_comment_second_first_id" on t_comment_second (first_comment_id);
 create index "idx_comment_second_user_id" on t_comment_second (user_id);
+create index "idx_comment_second_like_count" on t_comment_second (like_count);
 create index "idx_comment_second_create_time" on t_comment_second (create_time);
 
 -- 自动增加文章一级评论的二级评论计数

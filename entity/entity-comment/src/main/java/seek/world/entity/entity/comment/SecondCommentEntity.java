@@ -15,6 +15,7 @@ public class SecondCommentEntity {
     private Long userId;
     private String commentText;
     private String imageUrl;
+    private Integer likeCount;
     private OffsetDateTime createTime;
     private Boolean deleted;
 }
