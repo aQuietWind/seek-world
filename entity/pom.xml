@@ -14,19 +14,10 @@
     <packaging>pom</packaging>
     <modules>
         <module>entity-user</module>
-        <module>entity-writing</module>
         <module>entity-admin</module>
-        <module>entity-chat</module>
-        <module>entity-collect</module>
         <module>entity-comment</module>
-        <module>entity-fiction</module>
-        <module>entity-follow</module>
         <module>entity-share</module>
-        <module>entity-like</module>
-        <module>entity-question</module>
-        <module>entity-report</module>
-        <module>entity-story</module>
-        <module>entity-suggestion</module>
+        <module>entity-interaction</module>
     </modules>
 
     <properties>

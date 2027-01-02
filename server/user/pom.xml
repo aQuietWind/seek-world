@@ -9,16 +9,7 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <groupId>seek.world.server.user</groupId>
     <artifactId>user</artifactId>
-    <packaging>pom</packaging>
-    <modules>
-        <module>user-register</module>
-        <module>user-login</module>
-        <module>user-read</module>
-        <module>user-write</module>
-        <module>user-search</module>
-    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
@@ -27,6 +18,14 @@
     </properties>
 
     <dependencies>
+        <dependency>
+            <groupId>seek.starter.starter.web</groupId>
+            <artifactId>jwt-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>seek.starter.starter.web</groupId>
+            <artifactId>password-desensitization-starter</artifactId>
+        </dependency>
         <dependency>
             <groupId>seek.world.config.mq</groupId>
             <artifactId>config-mq-user</artifactId>

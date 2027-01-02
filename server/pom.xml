@@ -43,18 +43,9 @@
 
     <modules>
         <module>user</module>
-        <module>writing</module>
-        <module>question</module>
-        <module>story</module>
-        <module>fiction</module>
         <module>share</module>
         <module>comment</module>
-        <module>like</module>
-        <module>collect</module>
-        <module>follow</module>
-        <module>chat</module>
         <module>admin</module>
-        <module>report</module>
-        <module>suggestion</module>
+        <module>interaction</module>
     </modules>
 </project>

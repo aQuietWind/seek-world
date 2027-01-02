@@ -15,18 +15,9 @@
     <modules>
         <module>config-mq-user</module>
         <module>config-mq-admin</module>
-        <module>config-mq-chat</module>
-        <module>config-mq-collect</module>
         <module>config-mq-comment</module>
-        <module>config-mq-fiction</module>
-        <module>config-mq-follow</module>
         <module>config-mq-share</module>
-        <module>config-mq-like</module>
-        <module>config-mq-question</module>
-        <module>config-mq-report</module>
-        <module>config-mq-story</module>
-        <module>config-mq-suggestion</module>
-        <module>config-mq-writing</module>
+        <module>config-mq-interaction</module>
     </modules>
 
     <properties>

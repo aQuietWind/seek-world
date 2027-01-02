@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ExternalStorageConfigurationManager" enabled="true" />
   <component name="KubernetesApiPersistence">{}</component>
@@ -12,9 +13,36 @@
     </option>
     <option name="ignoredFiles">
       <set>
+        <option value="$PROJECT_DIR$/config/config-mq/config-mq-chat/pom.xml" />
+        <option value="$PROJECT_DIR$/config/config-mq/config-mq-collect/pom.xml" />
+        <option value="$PROJECT_DIR$/config/config-mq/config-mq-fiction/pom.xml" />
+        <option value="$PROJECT_DIR$/config/config-mq/config-mq-follow/pom.xml" />
+        <option value="$PROJECT_DIR$/config/config-mq/config-mq-like/pom.xml" />
+        <option value="$PROJECT_DIR$/config/config-mq/config-mq-question/pom.xml" />
+        <option value="$PROJECT_DIR$/config/config-mq/config-mq-report/pom.xml" />
+        <option value="$PROJECT_DIR$/config/config-mq/config-mq-story/pom.xml" />
+        <option value="$PROJECT_DIR$/config/config-mq/config-mq-suggestion/pom.xml" />
+        <option value="$PROJECT_DIR$/config/config-mq/config-mq-writing/pom.xml" />
+        <option value="$PROJECT_DIR$/entity/entity-chat/pom.xml" />
+        <option value="$PROJECT_DIR$/entity/entity-fiction/pom.xml" />
+        <option value="$PROJECT_DIR$/entity/entity-question/pom.xml" />
+        <option value="$PROJECT_DIR$/entity/entity-report/pom.xml" />
+        <option value="$PROJECT_DIR$/entity/entity-story/pom.xml" />
+        <option value="$PROJECT_DIR$/entity/entity-suggestion/pom.xml" />
+        <option value="$PROJECT_DIR$/entity/entity-writing/pom.xml" />
         <option value="$PROJECT_DIR$/enums/enums-request-parma/pom.xml" />
         <option value="$PROJECT_DIR$/enums/enums-request-path/pom.xml" />
         <option value="$PROJECT_DIR$/parmas-check/pom.xml" />
+        <option value="$PROJECT_DIR$/server/chat/pom.xml" />
+        <option value="$PROJECT_DIR$/server/collect/pom.xml" />
+        <option value="$PROJECT_DIR$/server/fiction/pom.xml" />
+        <option value="$PROJECT_DIR$/server/follow/pom.xml" />
+        <option value="$PROJECT_DIR$/server/like/pom.xml" />
+        <option value="$PROJECT_DIR$/server/question/pom.xml" />
+        <option value="$PROJECT_DIR$/server/report/pom.xml" />
+        <option value="$PROJECT_DIR$/server/story/pom.xml" />
+        <option value="$PROJECT_DIR$/server/suggestion/pom.xml" />
+        <option value="$PROJECT_DIR$/server/writing/pom.xml" />
       </set>
     </option>
   </component>

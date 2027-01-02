@@ -29,6 +29,34 @@ CREATE TABLE "t_admin" (
 );
 create index "idx_admin_phone_number" on "t_admin" (phone_number);
 
+
+-- 警告表
+drop table if exists "t_warn_user";
+CREATE TABLE "t_warn_user" (
+                               warn_id bigserial PRIMARY KEY,
+                               warned_user_id bigint NOT NULL,
+                               warn_admin_id bigint NOT NULL,
+                               warn_text text NOT NULL,
+                               create_time timestamptz NOT NULL DEFAULT now()
+);
+create index "idx_warn_user_id" on "t_warn_user" (warned_user_id);
+create index "idx_warn_admin_id" on "t_warn_user" (warn_admin_id);
+
+-- 封禁表
+drop table if exists "t_block_user";
+CREATE TABLE "t_block_user" (
+                                block_id bigserial PRIMARY KEY,
+                                blocked_user_id bigint NOT NULL,
+                                block_admin_id bigint NOT NULL,
+                                block_hours int NOT NULL,
+                                block_text text NOT NULL,
+                                end_time timestamptz NOT NULL,
+                                create_time timestamptz NOT NULL DEFAULT now(),
+                                is_release boolean NOT NULL DEFAULT false
+);
+create index "idx_block_user_id" on "t_block_user" (blocked_user_id);
+create index "idx_block_admin_id" on "t_block_user" (block_admin_id);
+
 -- 自动新增管理员
 CREATE OR REPLACE FUNCTION fn_auto_insert_admin() RETURNS TRIGGER AS $$ BEGIN
     IF OLD.is_reply=false AND OLD.is_agree=false AND NEW.is_reply=true AND NEW.is_agree=true then

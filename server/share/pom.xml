@@ -9,15 +9,7 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <groupId>seek.world.server.share</groupId>
     <artifactId>share</artifactId>
-    <packaging>pom</packaging>
-    <modules>
-        <module>share-write</module>
-        <module>share-read</module>
-        <module>share-feed</module>
-        <module>share-search</module>
-    </modules>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
