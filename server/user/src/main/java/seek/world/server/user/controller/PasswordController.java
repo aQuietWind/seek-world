@@ -2,11 +2,9 @@ package seek.world.server.user.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import seek.starter.starter.db.redis.aop.help.starter.core.CooldownMark;
 import seek.starter.starter.support.config.object.common.common.object.dto.Result;
 import seek.starter.starter.support.config.object.web.context.RequestContextStore;
 import seek.starter.starter.web.argument.check.web.starter.enums.ArgumentEnum;
-import seek.world.server.user.enums.CooldownDestinationEnums;
 import seek.world.server.user.enums.RequestPathEnums;
 import seek.world.server.user.service.PasswordService;
 
@@ -20,7 +18,6 @@ public class PasswordController {
     }
 
     @PutMapping(RequestPathEnums.PASSWORD_UPDATE)
-    @CooldownMark(propertiesDestination = CooldownDestinationEnums.PASSWORD_UPDATE)
     public Result<Void> update(
             @RequestParam(ArgumentEnum.CheckEnum.Password) String password,
             @RequestParam(ArgumentEnum.CheckEnum.Otp) String otp) {

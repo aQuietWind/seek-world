@@ -29,18 +29,15 @@ public class ReadController {
     }
 
     @GetMapping(RequestPathEnums.READ_SIMPLE)
-    @CooldownMark(propertiesDestination = CooldownDestinationEnums.READ_SIMPLE)
     public Result<List<UserEntity>> simple(@RequestBody List<Long> userIds) {
-        return Result.success(readService.simple(userIds));
+        return Result.success(readService.simple(RequestContextStore.get().getTokenIdByLong(), userIds));
     }
 
     @GetMapping(RequestPathEnums.READ_DETAIL)
-    @CooldownMark(propertiesDestination = CooldownDestinationEnums.READ_DETAIL)
     public Result<UserEntity> detail(@RequestParam@CheckMark(ArgumentEnum.CheckEnum.CommonId) Long userId) {
-        return Result.success(readService.detail(userId));
+        return Result.success(readService.detail(RequestContextStore.get().getTokenIdByLong(), userId));
     }
     @GetMapping(RequestPathEnums.READ_SELF)
-    @CooldownMark(propertiesDestination = CooldownDestinationEnums.READ_SELF)
     public Result<UserEntity> self() {
         return Result.success(readService.self(RequestContextStore.get().getTokenIdByLong()));
     }

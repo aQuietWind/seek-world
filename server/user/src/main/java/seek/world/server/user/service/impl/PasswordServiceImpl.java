@@ -4,12 +4,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import seek.starter.starter.db.redis.aop.help.starter.core.CooldownMark;
+import seek.starter.starter.db.redis.aop.help.starter.core.IdMark;
 import seek.starter.starter.db.redis.starter.core.OtpTemplate;
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
 import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
 import seek.world.server.user.caffeine.PasswordCaffeine;
 import seek.world.server.user.caffeine.PhoneCaffeine;
 import seek.world.server.user.config.PropertiesConfig;
+import seek.world.server.user.enums.CooldownDestinationEnums;
 import seek.world.server.user.mapper.CredentialsMapper;
 import seek.world.server.user.service.PasswordService;
 
@@ -35,7 +38,8 @@ public class PasswordServiceImpl implements PasswordService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void passwordUpdate(long userId, String newPassword, String otp) {
+    @CooldownMark(propertiesDestination = CooldownDestinationEnums.PASSWORD_UPDATE)
+    public void passwordUpdate(@IdMark long userId, String newPassword, String otp) {
         otpTemplate.checkOtp(redisKey.getUpdatePasswordOtp(),phoneCaffeine.getAndAutoLoadAllCaffeine(userId, credentialsMapper::getPhone),otp);
         String phone= credentialsMapper.updatePassword(userId,passwordEncoder.encode(newPassword));
         if (phone==null){

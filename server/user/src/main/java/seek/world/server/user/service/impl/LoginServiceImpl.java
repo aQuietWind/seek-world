@@ -5,6 +5,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import seek.starter.starter.db.redis.aop.help.starter.core.CooldownMark;
+import seek.starter.starter.db.redis.aop.help.starter.core.IdMark;
 import seek.starter.starter.db.redis.starter.core.OtpTemplate;
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
 import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
@@ -12,6 +14,7 @@ import seek.starter.starter.web.jwt.starter.core.TokenTemplate;
 import seek.world.enums.enums.module.param.RoleEnums;
 import seek.world.server.user.caffeine.PasswordCaffeine;
 import seek.world.server.user.config.PropertiesConfig;
+import seek.world.server.user.enums.CooldownDestinationEnums;
 import seek.world.server.user.mapper.CredentialsMapper;
 import seek.world.server.user.service.LoginService;
 
@@ -53,7 +56,8 @@ public class LoginServiceImpl implements LoginService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void loginByPassword(String phone, String password, HttpServletResponse response) {
+    @CooldownMark(propertiesDestination = CooldownDestinationEnums.LOGIN_PASSWORD)
+    public void loginByPassword(@IdMark String ip,String phone, String password, HttpServletResponse response) {
         String hash=passwordCaffeine.getAndAutoLoadOnlyRedis(phone, credentialsMapper::getPassword);
         if(hash==null)throw new BizException(ErrorCodeEnum.PARAM_ERROR);
         if (!passwordEncoder.matches(password,hash)){
@@ -63,7 +67,8 @@ public class LoginServiceImpl implements LoginService {
     }
 
     @Override
-    public void refresh(long userId,HttpServletResponse response) {
+    @CooldownMark(propertiesDestination = CooldownDestinationEnums.LOGIN_REFRESH)
+    public void refresh(@IdMark long userId, HttpServletResponse response) {
         tokenTemplate.getAndRecordToken(userId,response,RoleEnums.USER);
     }
 }
