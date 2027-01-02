@@ -24,7 +24,10 @@
         <option value="$PROJECT_DIR$/config/config-mq/config-mq-suggestion/pom.xml" />
         <option value="$PROJECT_DIR$/config/config-mq/config-mq-writing/pom.xml" />
         <option value="$PROJECT_DIR$/entity/entity-chat/pom.xml" />
+        <option value="$PROJECT_DIR$/entity/entity-collect/pom.xml" />
         <option value="$PROJECT_DIR$/entity/entity-fiction/pom.xml" />
+        <option value="$PROJECT_DIR$/entity/entity-follow/pom.xml" />
+        <option value="$PROJECT_DIR$/entity/entity-like/pom.xml" />
         <option value="$PROJECT_DIR$/entity/entity-question/pom.xml" />
         <option value="$PROJECT_DIR$/entity/entity-report/pom.xml" />
         <option value="$PROJECT_DIR$/entity/entity-story/pom.xml" />
