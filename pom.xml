@@ -34,7 +34,7 @@
             <dependency>
                 <groupId>seek.starter.bom</groupId>
                 <artifactId>seek-bom</artifactId>
-                <version>3.1.9-SNAPSHOT</version>
+                <version>3.2.0-SNAPSHOT</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

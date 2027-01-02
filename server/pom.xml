@@ -34,6 +34,11 @@
             <artifactId>enums-mapper-param</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>seek.starter.starter.web</groupId>
+            <artifactId>web-test-starter</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <modules>

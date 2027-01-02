@@ -10,5 +10,5 @@ public class ModuleEnums {
     public static final String ROOT_MODULE_VERSION5 = "5.0";
     public static final String ROOT_MODULE_VERSION6 = "6.0";
     public static final String ROOT_MODULE_VERSION7 = "7.0";
-    public static final int GATEWAY_PORT = 17000;
+    public static final String GATEWAY_PORT = "17000";
 }
