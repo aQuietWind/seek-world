@@ -20,8 +20,6 @@ public class RegisterController {
     }
 
     @PostMapping(RequestPathEnums.REGISTER_REGISTER)
-    //实际性能上并不需要冷却处理
-//    @CooldownMark(propertiesDestination = CooldownDestinationEnums.REGISTER_REGISTER)
     public Result<Void> register(
             @RequestParam(value= ArgumentEnum.CheckEnum.Phone) String phoneNumber
             ,@RequestParam(value = ArgumentEnum.CheckEnum.Otp) String otp

@@ -19,7 +19,7 @@ public class PasswordController {
         this.passwordService = passwordService;
     }
 
-    @PutMapping
+    @PutMapping(RequestPathEnums.PASSWORD_UPDATE)
     @CooldownMark(propertiesDestination = CooldownDestinationEnums.PASSWORD_UPDATE)
     public Result<Void> update(
             @RequestParam(ArgumentEnum.CheckEnum.Password) String password,
@@ -28,7 +28,7 @@ public class PasswordController {
         return Result.success();
     }
 
-    @GetMapping
+    @GetMapping(RequestPathEnums.PASSWORD_UPDATE_OTP)
     public Result<String> getOtp() {
         return Result.success(passwordService.passwordUpdateGetOtp(RequestContextStore.get().getTokenIdByLong()));
     }
