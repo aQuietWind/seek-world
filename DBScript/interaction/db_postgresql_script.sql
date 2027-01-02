@@ -4,29 +4,29 @@
 BEGIN;
 
 -- 分享点赞表
-drop table if exists "t_like_share";
-CREATE TABLE "t_like_share" (
-                                id bigserial PRIMARY KEY, -- 新增自增主键，业务联合唯一
-                                target_id bigint NOT NULL ,
-                                user_id bigint NOT NULL,
-                                type int NOT NULL ,
-                                last_like_time timestamptz NOT NULL DEFAULT now(),
-                                is_like boolean NOT NULL DEFAULT true,
+drop table if exists "t_like";
+CREATE TABLE "t_like" (
+                          id bigserial PRIMARY KEY, -- 新增自增主键，业务联合唯一
+                          target_id bigint NOT NULL ,
+                          user_id bigint NOT NULL,
+                          type int NOT NULL ,
+                          last_like_time timestamptz NOT NULL DEFAULT now(),
+                          is_like boolean NOT NULL DEFAULT true,
     -- 联合唯一约束：同一个用户 + 同一个分享只能一条
-                                CONSTRAINT uk_share_user UNIQUE (share_id, user_id)
+                          CONSTRAINT uk_like_target_user_type UNIQUE (target_id, user_id,type)
 );
 
 -- 分享收藏表
-drop table if exists "t_collect_share";
-CREATE TABLE "t_collect_share" (
-                                   id bigserial PRIMARY KEY, -- 新增自增主键，业务联合唯一
-                                   target_id bigint NOT NULL ,
-                                   user_id bigint NOT NULL,
-                                   type int NOT NULL ,
-                                   last_collect_time timestamptz NOT NULL DEFAULT now(),
-                                   is_collect boolean NOT NULL DEFAULT true,
+drop table if exists "t_collect";
+CREATE TABLE "t_collect" (
+                             id bigserial PRIMARY KEY, -- 新增自增主键，业务联合唯一
+                             target_id bigint NOT NULL ,
+                             user_id bigint NOT NULL,
+                             type int NOT NULL ,
+                             last_collect_time timestamptz NOT NULL DEFAULT now(),
+                             is_collect boolean NOT NULL DEFAULT true,
     -- 联合唯一约束：同一个用户 + 同一个分享只能一条
-                                   CONSTRAINT uk_share_user UNIQUE (share_id, user_id)
+                             CONSTRAINT uk_collect_target_user_type UNIQUE (target_id, user_id,type)
 );
 
 
@@ -45,4 +45,5 @@ CREATE TABLE "t_follow" (
 CREATE INDEX idx_follow_followee ON t_follow (followee_id) WHERE is_follow;
 
 COMMIT;
+
 
