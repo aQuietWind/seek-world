@@ -1,4 +1,5 @@
 -- 数据库为 seek_world_server_comment
+
 BEGIN;
 
 -- 一级评论表
@@ -21,7 +22,7 @@ create index "idx_comment_create_time" on t_comment_first (create_time);
 -- 二级评论表
 drop table if exists t_comment_second;
 CREATE TABLE t_comment_second (
-                                  comment_id bigint PRIMARY KEY,
+                                  second_comment_id bigint PRIMARY KEY,
                                   first_comment_id bigint NOT NULL,
                                   user_id bigint NOT NULL,
                                   comment_text text NOT NULL default '',

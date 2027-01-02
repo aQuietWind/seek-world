@@ -9,13 +9,14 @@ import java.time.OffsetDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class ShareCommentEntity {
-    private Long commentId;
-    private Long shareId;
+public class FirstCommentEntity {
+    private Long firstCommentId;
+    private Long targetId;
     private Long userId;
     private String commentText;
     private String imageUrl;
-    private Integer checkState;
+    private Integer type;
+    private Integer secondCommentCount;
     private OffsetDateTime createTime;
     private Boolean deleted;
 }
