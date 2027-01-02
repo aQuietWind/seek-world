@@ -25,8 +25,7 @@ public class AutoConfig {
         return registry -> {
             // Binder 直接绑定，复用 MQPropertiesConfig,不需要依赖它提前成为 Bean
             Binder binder = Binder.get(environment);
-            MQPropertiesConfig prop = binder.bind(
-                    ServerEnums.MQ_BINDING_CONFIG_BASIC_DESTINATION_PREFIX + ServerEnums.QUESTION,
+            MQPropertiesConfig prop = binder.bind(ServerEnums.MQ_BINDING_CONFIG_BASIC_DESTINATION_PREFIX + ServerEnums.QUESTION,
                     MQPropertiesConfig.class
             ).get();
 

@@ -31,13 +31,13 @@ public class TestApplication {
         testWebTemplate.get(path, Map.of("phone","32132131232231323"), ErrorCodeEnum.PARAM_ERROR);
 //        testWebTemplate.get(path, Map.of("phone","12345678929"),null);
 
-        testWebTemplate.post(path1, Map.of("phone", Phone.toString(),"otp","123456","password",Password),ErrorCodeEnum.OTP_NOT_SURVIVE);
-        String otp1= (String) testWebTemplate.get(path, Map.of("phone", Phone.toString()),null).getData();
-        testWebTemplate.post(path1, Map.of("phone", Phone.toString(),"otp",otp1,"password",Password),null);
+        testWebTemplate.post(path1, Map.of("phone", Phone,"otp","123456","password",Password),ErrorCodeEnum.OTP_NOT_SURVIVE);
+        String otp1= (String) testWebTemplate.get(path, Map.of("phone", Phone),null).getData();
+        testWebTemplate.post(path1, Map.of("phone", Phone,"otp",otp1,"password",Password),null);
 
-        testWebTemplate.post(path1, Map.of("phone", Phone.toString(),"otp","123456","password",Password),ErrorCodeEnum.OTP_NOT_SURVIVE);
-        String otp2= (String) testWebTemplate.get(path, Map.of("phone", Phone.toString()),null).getData();
-        testWebTemplate.post(path1, Map.of("phone", Phone.toString(),"otp",otp2,"password",Password),ErrorCodeEnum.DATA_SURVIVE);
+        testWebTemplate.post(path1, Map.of("phone", Phone,"otp","123456","password",Password),ErrorCodeEnum.OTP_NOT_SURVIVE);
+        String otp2= (String) testWebTemplate.get(path, Map.of("phone", Phone),null).getData();
+        testWebTemplate.post(path1, Map.of("phone", Phone,"otp",otp2,"password",Password),ErrorCodeEnum.DATA_SURVIVE);
     }
 
 

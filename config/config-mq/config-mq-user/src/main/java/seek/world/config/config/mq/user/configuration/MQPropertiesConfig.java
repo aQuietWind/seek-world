@@ -8,11 +8,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import seek.starter.starter.support.config.object.mq.rabbitmq.BindingData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.DestinationData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.ExchangeData;
+import seek.world.enums.enums.module.param.ServerEnums;
 
-@ConfigurationProperties
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@ConfigurationProperties(ServerEnums.MQ_BINDING_CONFIG_BASIC_DESTINATION_PREFIX + ServerEnums.USER)
 public class MQPropertiesConfig {
     private ExchangeData exchange;
     private Destinations destinations;
