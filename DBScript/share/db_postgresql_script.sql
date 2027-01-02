@@ -16,8 +16,7 @@ CREATE TABLE "t_share" (
                            collect_count int NOT NULL DEFAULT 0,
                            comment_count int NOT NULL DEFAULT 0,
                            update_count int NOT NULL DEFAULT 0,
-    -- 多次更新保存时间
-                           update_time jsonb,
+                           update_time jsonb, -- 多次更新保存时间
                            create_time timestamptz NOT NULL DEFAULT NOW(),
                            is_delete boolean NOT NULL DEFAULT false
 );

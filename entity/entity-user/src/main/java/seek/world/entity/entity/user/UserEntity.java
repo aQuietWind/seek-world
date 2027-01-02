@@ -16,6 +16,9 @@ public class UserEntity {
     private Integer sex;
     private String signature;
     private OffsetDateTime birthday;
+    private Integer shareCount;
+    private Integer followerCount;
+    private Integer followeeCount;
     private OffsetDateTime createTime;
     private Boolean deleted;
 }

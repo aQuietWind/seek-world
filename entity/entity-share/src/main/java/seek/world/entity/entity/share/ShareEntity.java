@@ -14,10 +14,14 @@ public class ShareEntity {
     private Long userId;
     private String shareTitle;
     private String shareText;
+    private String topic;
     private String imageUrlJson ;
     private Integer imageCount;
-    private String topic;
-    private Integer checkState;
+    private Integer likeCount;
+    private Integer collectCount;
+    private Integer commentCount;
+    private Integer updateCount;
+    private String updateTime;
     private OffsetDateTime createTime;
     private Boolean deleted;
 }
