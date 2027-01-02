@@ -2,7 +2,7 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="seek.world.server.user.login.mapper.PasswordMapper">
+<mapper namespace="seek.world.server.user.mapper.UserMapper">
 
     <select id="getPhone">
         select phone_number from "t_user_credentials" where user_id=#{userId}

@@ -12,7 +12,7 @@ import seek.starter.starter.web.jwt.starter.core.TokenTemplate;
 import seek.world.enums.enums.module.param.RoleEnums;
 import seek.world.server.user.caffeine.PasswordCaffeine;
 import seek.world.server.user.config.PropertiesConfig;
-import seek.world.server.user.mapper.LoginMapper;
+import seek.world.server.user.mapper.CredentialsMapper;
 import seek.world.server.user.service.LoginService;
 
 @Service
@@ -21,17 +21,17 @@ public class LoginServiceImpl implements LoginService {
     private final PasswordCaffeine passwordCaffeine;
     private final OtpTemplate otpTemplate;
     private final PasswordEncoder passwordEncoder;
-    private final LoginMapper loginMapper;
+    private final CredentialsMapper credentialsMapper;
     private final PropertiesConfig.RedisKey redisKey;
     private final TokenTemplate tokenTemplate;
     @Autowired
     public LoginServiceImpl(PasswordCaffeine passwordCaffeine
-            ,OtpTemplate otpTemplate,PasswordEncoder passwordEncoder,LoginMapper loginMapper,PropertiesConfig propertiesConfig
-            ,TokenTemplate tokenTemplate){
+            , OtpTemplate otpTemplate, PasswordEncoder passwordEncoder, CredentialsMapper credentialsMapper, PropertiesConfig propertiesConfig
+            , TokenTemplate tokenTemplate){
         this.passwordCaffeine = passwordCaffeine;
         this.otpTemplate = otpTemplate;
         this.passwordEncoder = passwordEncoder;
-        this.loginMapper = loginMapper;
+        this.credentialsMapper = credentialsMapper;
         this.redisKey = propertiesConfig.getRedisKey();
         this.tokenTemplate = tokenTemplate;
     }
@@ -41,7 +41,7 @@ public class LoginServiceImpl implements LoginService {
     @Transactional(rollbackFor = Exception.class)
     public void loginByPhone(String phone, String otp, HttpServletResponse response) {
         otpTemplate.checkOtp(redisKey.getLoginOtp(),phone,otp);
-        Long userId=loginMapper.loginByPhone(phone);
+        Long userId= credentialsMapper.loginByPhone(phone);
         if(userId==null)throw new BizException(ErrorCodeEnum.PARAM_ERROR);
         tokenTemplate.getAndRecordToken(userId,response,RoleEnums.USER);
     }
@@ -54,12 +54,12 @@ public class LoginServiceImpl implements LoginService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void loginByPassword(String phone, String password, HttpServletResponse response) {
-        String hash=passwordCaffeine.getAndAutoLoadOnlyRedis(phone,loginMapper::getPassword);
+        String hash=passwordCaffeine.getAndAutoLoadOnlyRedis(phone, credentialsMapper::getPassword);
         if(hash==null)throw new BizException(ErrorCodeEnum.PARAM_ERROR);
         if (!passwordEncoder.matches(password,hash)){
             throw new BizException(ErrorCodeEnum.PARAM_ERROR,"手机号或者密码错误");
         }
-        tokenTemplate.getAndRecordToken(loginMapper.loginByPhone(phone),response,RoleEnums.USER);
+        tokenTemplate.getAndRecordToken(credentialsMapper.loginByPhone(phone),response,RoleEnums.USER);
     }
 
     @Override

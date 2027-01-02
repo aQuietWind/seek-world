@@ -18,6 +18,8 @@ public class PropertiesConfig {
     private RedisKey redisKey;
     private RedisJvmCaffeineData phoneCaffeine;
     private RedisJvmCaffeineData passwordCaffeine;
+    private RedisJvmCaffeineData userCaffeine;
+    private String imageDir;
 
     @AllArgsConstructor
     @NoArgsConstructor

@@ -11,13 +11,13 @@ import seek.starter.starter.support.config.object.common.common.object.exception
 import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
 import seek.world.config.config.mq.user.configuration.MQPropertiesConfig;
 import seek.world.server.user.config.PropertiesConfig;
-import seek.world.server.user.mapper.RegisterMapper;
+import seek.world.server.user.mapper.CredentialsMapper;
 import seek.world.server.user.service.RegisterService;
 
 @Service
 public class RegisterServiceImpl implements RegisterService {
 
-    private final RegisterMapper registerMapper;
+    private final CredentialsMapper credentialsMapper;
     private final PasswordEncoder passwordEncoder;
     private final OtpTemplate otpTemplate;
     private final PropertiesConfig propertiesConfig;
@@ -25,10 +25,10 @@ public class RegisterServiceImpl implements RegisterService {
     private final MQPropertiesConfig mqPropertiesConfig;
     private final MQTemplate mqTemplate;
     @Autowired
-    public RegisterServiceImpl(RegisterMapper registerMapper, PasswordEncoder passwordEncoder, OtpTemplate otpTemplate
+    public RegisterServiceImpl(CredentialsMapper credentialsMapper, PasswordEncoder passwordEncoder, OtpTemplate otpTemplate
             , PropertiesConfig propertiesConfig, RedisIdTemplate redisIdTemplate, MQPropertiesConfig mqPropertiesConfig
             , MQTemplate mqTemplate) {
-        this.registerMapper = registerMapper;
+        this.credentialsMapper = credentialsMapper;
         this.passwordEncoder = passwordEncoder;
         this.otpTemplate = otpTemplate;
         this.propertiesConfig = propertiesConfig;
@@ -52,7 +52,7 @@ public class RegisterServiceImpl implements RegisterService {
         String passwordHash = passwordEncoder.encode(password);
         long userId=redisIdTemplate.IdGenerateByIncrease(propertiesConfig.getRedisKey().getUserId());
         //注册
-        if (!registerMapper.register(userId, phoneNumber,passwordHash)){
+        if (!credentialsMapper.register(userId, phoneNumber,passwordHash)){
             throw new BizException(ErrorCodeEnum.DATA_SURVIVE,"该手机号已被注册使用");
         }
         mqTemplate.send(userId,mqPropertiesConfig.getDestinations().getRegister());

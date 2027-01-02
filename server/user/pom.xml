@@ -31,5 +31,10 @@
             <artifactId>config-mq-user</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>seek.world.entity</groupId>
+            <artifactId>entity-user</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 </project>

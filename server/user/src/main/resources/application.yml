@@ -31,8 +31,7 @@ spring:
       - nacos:common-sentinel-rule-config?group=COMMON&refreshEnabled=true
       - nacos:common-could-server-config?group=COMMON&refreshEnabled=true
       - nacos:mq-binding-server-user?group=MQ_BINDING&refreshEnabled=true
-      - nacos:server-user-register-config?group=SERVER_USER&refreshEnabled=true
-      - nacos:server-user-login-config?group=SERVER_USER&refreshEnabled=true
+      - nacos:server-user-config?group=SERVER&refreshEnabled=true
 
 #  端口设置
 server:
